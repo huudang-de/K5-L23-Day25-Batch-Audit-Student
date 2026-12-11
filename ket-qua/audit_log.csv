@@ -10,11 +10,6 @@ lo2,s01f44,p13,Truck,2,P2,Y,OK,,box,N,om khit thung xe 0.05-0.15m dung huong cam
 lo2,s01f05,p14,Car,2,P2,Y,OK,,box,N,om sat than xe dung huong khong vuot box
 lo1,s04f15,p1,Car,3,P2,Y,OK,,batch,Y,xac minh sau sua dx=-0.35 dy=+0.35: pp_id=64 om khit 100% cum diem khong chong lan dung huong
 lo1,s05f39,p15,Car,3,P2,Y,OK,,batch,Y,xac minh sau sua dx=-0.35 dy=+0.35: pp_id=178 om sat bien XY va day hop dat chuan
-lo5,s01f18,p21,Pedestrian,2,P4,Y,E1,nang,box,Y,pp_id=487 khong phai Pedestrian (FP) co L-Z/L-SIZE do FP khong phai lech Z toan lo da xoa
-lo5,s01f40,p29,Pedestrian,2,P4,Y,E1,nang,box,Y,pp_id=634 khong phai Pedestrian (FP) co L-Z do FP khong phai lech Z toan lo da xoa
-lo5,s05f19,p7,Pedestrian,2,P4,Y,E1,nang,box,Y,pp_id=885 khong phai Pedestrian (FP) co L-Z/L-SIZE do FP khong phai lech Z toan lo da xoa
-lo5,s01f18,p4,Car,2,P4,Y,OK,,box,N,pp_id=578 doi chung Car sach 11.1m dung la Car khong lech lo
-lo5,s01f18,p9,Car,2,P4,Y,E6,nang,box,Y,pp_id=338 khong phai Car xac nhan loi E6 score=0.92 0 pts da xoa
 lo3,s03f45,p3,Cyclist,2,P3,Y,E1,nang,batch,Y,pp_id=957 lech yaw 175.7 do so voi Car p39/pp_id=179 nguoc huong 180 do tren camera da sua tay CVAT va ap fix_lot dyaw +pi cho ca 38 Cyclist
 lo3,s03f14,p25,Cyclist,2,P3,Y,E1,nang,batch,Y,pp_id=787 lech yaw 177.3 do so voi Car p4/pp_id=355 nguoc huong 180 do tren camera da sua tay CVAT va ap fix_lot dyaw +pi
 lo3,s01f33,p23,Cyclist,2,P3,Y,E1,nang,batch,Y,pp_id=802 lech yaw 153.6 do so voi Car p7/pp_id=4 nguoc huong 180 do tren camera da sua tay CVAT va ap fix_lot dyaw +pi
