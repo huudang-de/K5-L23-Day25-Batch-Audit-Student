@@ -35,3 +35,16 @@ Rà soát tĩnh `src/batch_checks.py`, `batch_report.json`, `batch_report_sau_su
 - **E6 có thể bị gắn nhầm:** `rule_points` gắn mã E6 cho mọi box có dưới 5 điểm trong box, trong khi README định nghĩa E6 là box ma/không có vật. Comment trong code thừa nhận vật thật ở xa/bị che cũng có thể ít điểm. Vì vậy các dòng E6 là tín hiệu cần xem ảnh, không được tính như xác nhận E6 trước khi rà CVAT; P2 nên đổi mô tả cờ hoặc P3/P4 ghi rõ khi review.
 
 **Bàn giao:** P2 trả lời/điều chỉnh các sai khác L-Z, L-SIZE, L-XY, L-YAW trước checkpoint; P3 rà lại các ví dụ và ghi cảnh báo bỏ sót/nhầm riêng. Việc rà T3 của P1 hoàn tất; T3 toàn chặng vẫn chưa xong đến khi P2 chốt script/checkpoint và P3 hoàn tất lượt rà của mình.
+
+## 5. Phản hồi và chốt kỹ thuật của P2 sau rà soát P1
+
+Cập nhật lúc 16:36 (+07) dựa trên rà soát của P1 ở mục 4:
+
+1. **Giữ các ngưỡng lọc nhiễu và ghi cả số đo gốc vào `evidence` (đã ghi dòng `thay đổi 16:36` ở `ket-qua/audit_plan.md`):**
+   - **L-Z (`batch_rule_base`):** Bổ sung `h1_ref_diff_<cls>` (so với `REF_BASE`) vào `evidence` bên cạnh `median_ground_diff_<cls>`. Lý do ưu tiên `|median(base - ground_z)| > 0,30 m` (có sẵn trong Bảng 2 kế hoạch): tránh báo nhầm do địa hình cao/dốc ở `lo1/lo3/lo4` (`ground_diff` chỉ `0,005–0,213 m`) và không bỏ sót `lo5/Pedestrian` (`+0,494 m`).
+   - **L-SIZE (`batch_rule_size`):** Luôn xuất cả `out_table43_ratio_<cls>` (phép đo H2 gốc) và `e3_ratio_<cls>` (phép đo E3 ±15%). Nếu bật cờ theo H2 thô (`> 20%`), cả 6/6 lô bị cờ ở `Car` (`30,9%–49,2%`). Điều kiện kích hoạt mới (`e3_ratio > 20%` hoặc `out_table43_ratio > 80%`) tách biệt được `lo4/Car` (`100%` ngoài bảng, `35,6%` E3) khỏi nhiễu nền của model; lưu ý `lo2/Cyclist` (`e3=26,7%`, ngoài bảng `46,7%`) đã được kiểm chứng trên CVAT không phải lỗi cả lô đồng nhất.
+   - **L-XY (`batch_rule_xy`):** Vẫn ghi `median_xy_dist_<cls>` gốc cho mọi class trong `evidence`, nhưng dùng `Cyclist`/`Pedestrian` (`> 0,30 m`) và độ lệch ngang `|median_dv| > 0,30 m` / `median_xy_dist > 1,35 m` cho `Car`/`Truck`/`Bus` để loại trừ sai lệch mặt trước LiDAR ở 6/6 lô (`0,88–1,23 m`). Thực tế đã bắt chính xác `lo1` (`dx=-0,35, dy=+0,35`) và xác minh 2 box `lo1_fixed.json` ôm khít 100%.
+   - **L-YAW (`batch_rule_yaw`):** Chốt điều kiện `n_cyclist_near_car >= 5` để tránh báo động trên mẫu quá nhỏ (ví dụ `lo2` chỉ có `n=3`).
+2. **Giới hạn của `flags.csv` về E1 và E6:**
+   - **Không có `E1` theo từng box:** `src/batch_checks.py` chỉ chạy `rule_base` (`E2`), `rule_size` (`E3`), `rule_points` (`E6`). Không coi `L-YAW` hay `flags.csv` là thống kê đầy đủ `E1–E8`; `E1` chỉ kiểm tra qua camera/CVAT ở T4 và QC T6.
+   - **Diễn giải cờ `E6` từ `rule_points`:** Mọi dòng `E6` trong `flags.csv` chỉ là **cảnh báo box ít hơn 5 điểm LiDAR** (có thể do vật ở xa hoặc bị che), **không phải xác nhận box ma** trước khi mở CVAT đối chiếu ảnh camera (ví dụ ở `lo1`, `13/18` cờ `E6` thực chất do box bị dịch XY chứ không phải box ma).

@@ -124,6 +124,7 @@ def batch_rule_base(lot, ctx):
         values = [base(b) for b in group]
         median = round(statistics.median(values), 3)
         evidence[f"median_base_{key}"] = median
+        evidence[f"h1_ref_diff_{key}"] = round(median - ref, 3)
         evidence[f"n_{key}"] = len(values)
         ground_diffs = [base(b) - gz for b in group if (gz := ctx.ground_z(b)) is not None]
         if len(ground_diffs) >= 5:

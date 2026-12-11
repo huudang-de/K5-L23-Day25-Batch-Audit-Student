@@ -8,3 +8,5 @@ lo2,s01f05,p5,Cyclist,2,P2,Y,E3,chinh,box,N,l=2.19 h=1.17 du chieu dai 1.0-1.3m 
 lo2,s01f44,p6,Cyclist,2,P2,Y,E3,nang,box,N,l=1.46 h=0.92 qua thap du 0.4-0.5m ben trai khong tran noc
 lo2,s01f44,p13,Truck,2,P2,Y,OK,,box,N,om khit thung xe 0.05-0.15m dung huong camera
 lo2,s01f05,p14,Car,2,P2,Y,OK,,box,N,om sat than xe dung huong khong vuot box
+lo1,s04f15,p1,Car,3,P2,Y,OK,,batch,Y,xac minh sau sua dx=-0.35 dy=+0.35: pp_id=64 om khit 100% cum diem khong chong lan dung huong
+lo1,s05f39,p15,Car,3,P2,Y,OK,,batch,Y,xac minh sau sua dx=-0.35 dy=+0.35: pp_id=178 om sat bien XY va day hop dat chuan
