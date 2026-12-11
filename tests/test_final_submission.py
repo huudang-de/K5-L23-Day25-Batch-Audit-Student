@@ -66,12 +66,15 @@ class FinalSubmissionTest(unittest.TestCase):
     def test_roster_requires_each_report(self):
         (self.root / "TEAM.md").write_text(
             "## Thành viên\n\n| MSSV | Họ và tên | Mã vai | Phần việc |\n"
-            "| --- | --- | --- | --- |\n| 101 | An | P1 | QC |\n| 102 | Binh | P2 | T4 |\n", encoding="utf-8")
+            "| --- | --- | --- | --- |\n| 101 | An | P1 | QC |\n| 2A202603314 | Binh | P2 | T4 |\n", encoding="utf-8")
         (self.root / "report/team").mkdir(parents=True)
         (self.root / "report/team/101_An.md").write_text("report", encoding="utf-8")
         from labkit.git_gate import check_member_reports
-        with self.assertRaisesRegex(ValueError, "102"):
+        with self.assertRaisesRegex(ValueError, "2A202603314"):
             check_member_reports(self.root, {"report/team/101_An.md"})
+        report = self.root / "report/team/2A202603314_Binh.md"
+        report.write_text("report", encoding="utf-8")
+        check_member_reports(self.root, {"report/team/101_An.md", "report/team/2A202603314_Binh.md"})
 
     def test_all_available_boxes_can_lock_a_sparse_lot_on_hold(self):
         ket, data = self.root / "ket-qua", self.root / "data"
