@@ -1,0 +1,10 @@
+lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f29,p26,Cyclist,2,P2,Y,E7,nang,batch,Y,pp_id=33 trong box trong va chong vao Car 0.3-0.5m do lech XY ca lo
+lo1,s01f29,p18,Car,2,P2,Y,E7,nang,batch,Y,pp_id=960 box rong chi co vet diem manh cum diem nam truoc 0.5-1.0m do lech XY
+lo1,s01f59,p6,Cyclist,2,P2,Y,E7,chinh,batch,Y,pp_id=264 thieu diem trong box sat Pedestrian 0.1-0.2m
+lo1,s03f49,p3,Cyclist,2,P2,Y,E7,nang,batch,Y,pp_id=231 long box trong chong Car 0.5-0.8m cum diem lech ngoai 0.3-0.5m
+lo2,s01f05,p3,Cyclist,2,P2,Y,E3,chinh,box,N,l=2.45 h=1.15 du chieu dai 1.0-1.3m diem gon trong box
+lo2,s01f05,p5,Cyclist,2,P2,Y,E3,chinh,box,N,l=2.19 h=1.17 du chieu dai 1.0-1.3m 3-5 diem duoi day 0.1-0.2m
+lo2,s01f44,p6,Cyclist,2,P2,Y,E3,nang,box,N,l=1.46 h=0.92 qua thap du 0.4-0.5m ben trai khong tran noc
+lo2,s01f44,p13,Truck,2,P2,Y,OK,,box,N,om khit thung xe 0.05-0.15m dung huong camera
+lo2,s01f05,p14,Car,2,P2,Y,OK,,box,N,om sat than xe dung huong khong vuot box

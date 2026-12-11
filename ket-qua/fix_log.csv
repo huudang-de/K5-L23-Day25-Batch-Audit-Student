@@ -1,0 +1,2 @@
+lot,scope,class,param,value,reason,n_boxes,before,after,rechecked
+lo1,all,all,dx/dy,"-0.35 / +0.35","Toan bo box lo1 bi lech XY khoi cum diem LiDAR (xac nhan 4 box CVAT va toi uu diem tren 220 box)",220,"E6=18/219; Cyclist median_xy_dist=0.316m; Pedestrian=0.352m; pts=29592","E6=5/220; Cyclist median_xy_dist=0.108m; Pedestrian=0.100m; pts=44543","cho xac minh 2 box khac"

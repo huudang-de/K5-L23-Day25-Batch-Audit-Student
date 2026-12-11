@@ -106,25 +106,126 @@ def rule_points(box, ctx):
     return ["E6"] if len(ctx.points_in(box)) < 5 else []
 
 
+def yaw_diff(a, b):
+    """Smallest angular difference between two yaw angles in radians, within [0, pi]."""
+    return abs((a - b + math.pi) % math.tau - math.pi)
+
+
 # ---- Lot rules. Each returns {"flag", "type", "evidence"}. ----
 
 def batch_rule_base(lot, ctx):
-    """Example: median box base per class against REF_BASE. Threshold 0.25 m is a placeholder."""
+    """L-Z: check median (base - ground_z) > 0.30 m (fallback to REF_BASE > 0.25 m if sparse ground) for n >= 5."""
     evidence, flag = {}, False
     for cls, ref in REF_BASE.items():
-        values = [base(b) for b in lot if b["label"] == cls]
-        if len(values) < 5:
+        group = [b for b in lot if b["label"] == cls]
+        if len(group) < 5:
             continue
+        key = cls.lower()
+        values = [base(b) for b in group]
         median = round(statistics.median(values), 3)
-        evidence[f"median_base_{cls.lower()}"] = median
-        evidence[f"n_{cls.lower()}"] = len(values)
-        if abs(median - ref) > 0.25:
+        evidence[f"median_base_{key}"] = median
+        evidence[f"n_{key}"] = len(values)
+        ground_diffs = [base(b) - gz for b in group if (gz := ctx.ground_z(b)) is not None]
+        if len(ground_diffs) >= 5:
+            med_gdiff = round(statistics.median(ground_diffs), 3)
+            evidence[f"median_ground_diff_{key}"] = med_gdiff
+            evidence[f"n_ground_{key}"] = len(ground_diffs)
+            if abs(med_gdiff) > 0.30:
+                flag = True
+                evidence[f"ref_{key}"] = ref
+        elif abs(median - ref) > 0.25:
             flag = True
-            evidence[f"ref_{cls.lower()}"] = ref
+            evidence[f"ref_{key}"] = ref
     return {"flag": flag, "type": "L-Z" if flag else "L-NONE", "evidence": evidence}
 
 
-# Add batch_rule_* for the other lot-level types you planned (L-YAW, L-SIZE, L-XY, ...).
+def batch_rule_size(lot, ctx):
+    """L-SIZE: flag when n >= 10 in a class and > 20% violate E3 (+/-15% outside Table 4.3) or > 80% outside Table 4.3."""
+    evidence, flag = {}, False
+    for cls, bounds in SIZES.items():
+        group = [b for b in lot if b["label"] == cls]
+        if not group:
+            continue
+        key = cls.lower()
+        out_count = sum(
+            any(not low <= b[k] <= high for k, (low, high) in zip("lwh", bounds))
+            for b in group
+        )
+        e3_bounds = [(low * 0.85, high * 1.15) for low, high in bounds]
+        e3_count = sum(
+            any(not low <= b[k] <= high for k, (low, high) in zip("lwh", e3_bounds))
+            for b in group
+        )
+        out_ratio = round(out_count / len(group), 3)
+        e3_ratio = round(e3_count / len(group), 3)
+        med_lwh = [round(statistics.median(b[k] for b in group), 3) for k in "lwh"]
+        evidence[f"n_{key}"] = len(group)
+        evidence[f"median_lwh_{key}"] = med_lwh
+        evidence[f"out_table43_ratio_{key}"] = out_ratio
+        evidence[f"e3_ratio_{key}"] = e3_ratio
+        if len(group) >= 10 and (e3_ratio > 0.20 or out_ratio > 0.80):
+            flag = True
+    return {"flag": flag, "type": "L-SIZE" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_xy(lot, ctx):
+    """L-XY: flag XY shift using small objects (Cyclist/Pedestrian > 0.30 m) or lateral/large shift on vehicles (n >= 10)."""
+    evidence, flag = {}, False
+    for cls in SIZES:
+        group = [b for b in lot if b["label"] == cls]
+        if not group:
+            continue
+        dists, dx_list, dy_list, dv_list = [], [], [], []
+        for b in group:
+            pts = ctx.points_in(b)
+            if len(pts) < 5:
+                continue
+            dx = float(pts[:, 0].mean()) - b["x"]
+            dy = float(pts[:, 1].mean()) - b["y"]
+            c, s = math.cos(b["yaw"]), math.sin(b["yaw"])
+            dv = -s * dx + c * dy
+            dists.append(math.hypot(dx, dy))
+            dx_list.append(dx)
+            dy_list.append(dy)
+            dv_list.append(dv)
+        if not dists:
+            continue
+        key = cls.lower()
+        med_dist = round(statistics.median(dists), 3)
+        med_dv = round(statistics.median(dv_list), 3)
+        evidence[f"n_pts5_{key}"] = len(dists)
+        evidence[f"median_xy_dist_{key}"] = med_dist
+        evidence[f"median_dx_dy_{key}"] = [round(statistics.median(dx_list), 3), round(statistics.median(dy_list), 3)]
+        evidence[f"median_dv_{key}"] = med_dv
+        if len(dists) >= 10:
+            if cls in ("Cyclist", "Pedestrian") and med_dist > 0.30:
+                flag = True
+            elif cls in ("Car", "Truck", "Bus") and (abs(med_dv) > 0.30 or med_dist > 1.35):
+                flag = True
+    return {"flag": flag, "type": "L-XY" if flag else "L-NONE", "evidence": evidence}
+
+
+def batch_rule_yaw(lot, ctx):
+    """L-YAW: flag when > 20% of Cyclists within 8 m of a Car differ in yaw by > 135 deg."""
+    eligible, reversed_count = 0, 0
+    for b in lot:
+        if b["label"] != "Cyclist":
+            continue
+        cars = [o for o in ctx.neighbors(b, 8.0) if o["label"] == "Car"]
+        if not cars:
+            continue
+        nearest = min(cars, key=lambda o: math.hypot(o["x"] - b["x"], o["y"] - b["y"]))
+        eligible += 1
+        if yaw_diff(b["yaw"], nearest["yaw"]) > math.radians(135):
+            reversed_count += 1
+    ratio = round(reversed_count / eligible, 3) if eligible else 0.0
+    evidence = {
+        "n_cyclist_near_car": eligible,
+        "n_cyclist_reversed": reversed_count,
+        "reversed_ratio": ratio,
+    }
+    flag = eligible >= 5 and ratio > 0.20
+    return {"flag": flag, "type": "L-YAW" if flag else "L-NONE", "evidence": evidence}
 
 
 def read_lot(path):

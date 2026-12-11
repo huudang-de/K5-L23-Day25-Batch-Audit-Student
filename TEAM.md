@@ -12,7 +12,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
 | 2A202603300 | Nguyễn Hữu Đăng | P1 | Điều phối; T1/T2; T3 rà công thức, ngưỡng và kết quả so với README/kế hoạch; T4 rà tiêu chí; T5 rà số liệu; T6 duyệt quyết định; T7 tổng hợp slide 4; T8 rà nội dung và điều phối nộp |
-|  | hungnv0903 | P2 | Chủ sở hữu `src/batch_checks.py`, `scripts/fix_lot.py` và báo cáo batch; triển khai/chạy script T3, xử lý phản hồi rà soát; chạy batch sau sửa T4 và xác nhận tệp cuối ở T6 |
+| 2A202603295 | hungnv0903 | P2 | Chủ sở hữu `src/batch_checks.py`, `scripts/fix_lot.py` và báo cáo batch; triển khai/chạy script T3, xử lý phản hồi rà soát; chạy batch sau sửa T4 và xác nhận tệp cuối ở T6 |
 | 2A202603306 | Vũ Hữu Hưng | P3 | Chủ sở hữu `audit_log.csv`, `fix_log.csv`, ngân sách audit; T3 rà bảng class × lô và ghi ví dụ cảnh báo bỏ sót/nhầm; T5 viết báo cáo lỗi model và tickets; T6 kiểm tra nhật ký/QC; T8 viết báo cáo nhóm |
 | 2A202603314 | Bạch Đăng Ngọc Tuấn | P4 | Chủ sở hữu phân công task/máy cùng P1; T6 rút mẫu và tổng hợp QC, `decision.md`, `diagnosis.json`; T7 cập nhật slide; T8 đóng gói slide/hồ sơ và chạy checkpoint nộp |
 

@@ -7,7 +7,7 @@ Phân công theo các chặng của [lab Day 25](ngay-25/lab-25.md). Dùng mã P
 | Mã vai | Thành viên | MSSV | Phụ trách chính |
 | --- | --- | --- | --- |
 | P1 | Nguyễn Hữu Đăng | 2A202603300 | Điều phối, kế hoạch, T1, tổng hợp quyết định |
-| P2 | hungnv0903 | Bổ sung | Script batch và phép sửa |
+| P2 | hungnv0903 | 2A202603295 | Script batch và phép sửa |
 | P3 | Vũ Hữu Hưng | 2A202603306 | Nhật ký audit/fix, báo cáo lỗi model, phiếu lỗi |
 | P4 | Bạch Đăng Ngọc Tuấn | 2A202603314 | QC, quyết định 6 lô, slide và hồ sơ nộp |
 
@@ -18,7 +18,7 @@ Vai trò chính theo dõi tiến độ và gom đầu ra; cả nhóm cùng xem b
 - [ ] Cả nhóm: clone fork, cài requirements, chạy python check_setup.py.
 - [x] P1: xác nhận mã nhóm/lớp DTH/L2B và cập nhật TEAM.md; MSSV ba thành viên còn lại chưa có.
 - [ ] P1 + P4: chia task CVAT và máy giữ từng lô; thống nhất máy chung có đủ dữ liệu 6 lô.
-- [ ] P2: xác nhận đủ 6 lô và chạy được src/batch_checks.py.
+- [x] P2: xác nhận đủ 6 lô và chạy được src/batch_checks.py.
 - [x] P3: tạo ket-qua/tickets/ và local/; chép các mẫu cần dùng vào ket-qua/.
 - [ ] Cả nhóm: không commit LiDAR, ảnh, calibration, pre-label gốc, gói .enc hoặc mật khẩu.
 
