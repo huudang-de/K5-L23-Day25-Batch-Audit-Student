@@ -17,7 +17,7 @@ Vai trò chính theo dõi tiến độ và gom đầu ra; cả nhóm cùng xem b
 
 - [ ] Cả nhóm: clone fork, cài requirements, chạy python check_setup.py.
 - [x] P1: xác nhận mã nhóm/lớp DTH/L2B và cập nhật TEAM.md; hiện đã có đủ MSSV bốn thành viên.
-- [ ] P1 + P4: chia task CVAT và máy giữ từng lô; thống nhất máy chung có đủ dữ liệu 6 lô.
+- [x] P1 + P4: chia task CVAT và máy giữ từng lô; thống nhất máy chung có đủ dữ liệu 6 lô.
 - [x] P2: xác nhận đủ 6 lô và chạy được src/batch_checks.py.
 - [x] P3: tạo ket-qua/tickets/ và local/; chép các mẫu cần dùng vào ket-qua/.
 - [ ] Cả nhóm: không commit LiDAR, ảnh, calibration, pre-label gốc, gói .enc hoặc mật khẩu.
