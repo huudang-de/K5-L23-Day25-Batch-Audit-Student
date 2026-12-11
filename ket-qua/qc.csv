@@ -17,24 +17,24 @@ lo2,s04f12,p7,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6b
 lo2,s05f28,p3,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E3,nang,ID 114 Cyclist 3.11x1.37x1.43 phong to gap doi kem E7 lech 0.7-0.9m
 lo2,s05f28,p25,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E6,nang,ID 136 Car 23.4m cum diem xop giong bui cay kem E3 W=2.36m
 lo2,s05f28,p30,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P2,E6,nang,ID 141 Car 29.9m chi co vai chuc diem mo o nua tren (check cam)
-lo3,s01f33,p10,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,,,,
-lo3,s01f33,p27,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,,,,
-lo3,s01f33,p29,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,,,,
-lo3,s03f45,p7,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,,,,
-lo3,s03f45,p33,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,,,,
-lo3,s03f45,p37,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,,,,
-lo3,s04f59,p2,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,,,,
-lo3,s05f24,p9,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,,,,
-lo3,s05f24,p14,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,,,,
-lo3,s05f24,p26,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,,,,
-lo4,s02f06,p22,Cyclist,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,,,,
-lo4,s02f27,p5,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,,,,
-lo4,s03f52,p22,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,,,,
-lo4,s03f52,p28,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,,,,
-lo4,s03f52,p31,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,,,,
-lo4,s03f52,p37,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,,,,
-lo4,s04f07,p12,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,,,,
-lo4,s05f09,p6,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,,,,
+lo3,s01f33,p10,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P3,E6,nang,pp_id=809 33.0m bat nham bui cay/hang rao do ven duong tren cam05 khong co Cyclist (gdiff=+0.53m)
+lo3,s01f33,p27,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P3,OK,,pp_id=239 9.3m om khit xe Mercedes trang tren cam09 dung huong va sat mat dat (944 pts gdiff=+0.12m)
+lo3,s01f33,p29,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P3,E6,nang,pp_id=469 35.2m bat nham bui cay/goc cay ven duong tren cam06 khong co Cyclist (gdiff=-0.49m)
+lo3,s03f45,p7,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P3,E6,nang,pp_id=590 44.2m long box rong nam trong bui cay dai phan cach tren cam06 khong co Car (31 pts)
+lo3,s03f45,p33,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P3,OK,,pp_id=405 38.8m om khit xe Audi trang tren cam09 dung huong va day sat dat (46 pts gdiff=+0.16m)
+lo3,s03f45,p37,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P3,E6,nang,pp_id=459 12.8m bat nham cot bien bao/than cay sau rao chan tren cam07 khong phai Cyclist (gdiff=+0.51m)
+lo3,s04f59,p2,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P3,E6,nang,pp_id=102 0.6m bat nham chinh xe thu du lieu ego tai goc LiDAR (0 0) khong co xe ngoai
+lo3,s05f24,p9,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P3,OK,,pp_id=483 13.4m om khit xe may dien xanh tren cam08 dung huong sau sua +pi va sat dat (297 pts gdiff=-0.07m)
+lo3,s05f24,p14,Car,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P3,E6,nang,pp_id=869 1.3m bat nham chinh xe thu du lieu ego tai tam LiDAR (yaw nguoc 168 do) khong co xe ngoai
+lo3,s05f24,p26,Cyclist,7f44a7aa234d8f1a7c6dd9ee599e50c81ce70a068da530a692f1af867742dc81,P3,OK,,pp_id=326 40.2m khop xe may di sang trai truoc MPV den tren cam06 dung huong sau sua +pi (28 pts gdiff=-0.20m)
+lo4,s02f06,p22,Cyclist,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,E6,nang,pp_id=174 31.8m bat nham cot/than cay tren via he canh o to xanh tren cam08 (cum diem thang dung) khong phai Cyclist
+lo4,s02f27,p5,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,OK,,pp_id=8 33.9m om khit xe MPV trang tren cam09 sau phong 1.1765x dung huong va kich thuoc (126 pts)
+lo4,s03f52,p22,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,E6,nang,pp_id=899 29.2m bat nham hang rao cay xanh dai phan cach tren cam06 khong co Car trong box (44 pts roi rac)
+lo4,s03f52,p28,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,E6,nang,pp_id=989 31.5m bat nham dai bui cay xanh ven duong tren cam06 khong co Car (gdiff=-0.38m)
+lo4,s03f52,p31,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,OK,,pp_id=638 6.7m om khit xe Audi trang tren cam09 sau sua scale 1.1765x keep_base dung huong (1274 pts gdiff=+0.20m)
+lo4,s03f52,p37,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,E6,nang,pp_id=677 18.8m long box rong bat nham lan can trang va le co tren cam09 khong co Car
+lo4,s04f07,p12,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,E2,nhe,pp_id=580 25.4m khop xe SUV trang tren cam01 dung huong/kich thuoc sau sua nhung day box hoi cao (gdiff=+0.33m)
+lo4,s05f09,p6,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,OK,,pp_id=62 16.8m om khit xe sedan nau phia truoc tren cam01 sau sua scale 1.1765x dung huong va sat dat (374 pts gdiff=+0.17m)
 lo5,s01f18,p1,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
 lo5,s01f18,p4,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
 lo5,s01f18,p10,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
