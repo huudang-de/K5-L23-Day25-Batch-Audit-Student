@@ -100,3 +100,12 @@ Cập nhật lúc 16:47 (+07) bởi P3 theo bảng `flags.csv` (516 cờ gốc) 
 - Commit `1823b95` của P4 xóa cả 5 dòng lo5 khỏi `audit_log.csv` (3 Pedestrian FP, 1 Car E6, 1 Car đối chứng OK). Nhật ký hiện còn 19 lượt mở, nên các kết luận kiểm chứng CVAT của P4 không còn dấu vết trong audit log; báo cáo T5 và `fix_log.csv` vẫn đang viện dẫn bằng chứng đó. Cần P4/P3 phục hồi các dòng nhật ký chính xác từ bằng chứng CVAT hoặc cập nhật tài liệu để không viện dẫn nhật ký đã bị xóa; không tự suy mã lỗi để ghi lại.
 - P1 chưa thể tự xác minh lo5 vòng 3 hay mở lo6 vòng 2: danh sách task CVAT đã kiểm tra trước đó chỉ có task D25/T1 số 83, chưa có task gốc sáu lô hoặc hướng dẫn máy đang giữ dữ liệu. Chờ P4 bàn giao task/máy, không tạo task trùng.
 - Các nhận xét T5 ở mục 9 vẫn còn hiệu lực: tóm tắt báo 1.132 box trong khi dữ liệu có 1.092 box tổng/1.060 trong 50 m; TK-2 ghi nhầm 3/17 là cùng hướng trong khi số đúng là 7/17. P1 chờ P3 sửa rồi rà lại; đây là phần tiếp theo P1 có thể làm ngay khi có bản cập nhật.
+
+
+## 11. P1 hoàn thiện phần tự làm sau khi nhận yêu cầu hoàn tất checkpoint
+
+- P1 đã tính lại dữ liệu gốc: `lo1` 220 box (219 trong 50 m), `lo2` 145 (114), `lo3` 183, `lo4` 170, `lo5` 182, `lo6` 192; tổng `1.092`, trong 50 m `1.060`. P1 đã sửa con số tổng và tỷ lệ yaw TK-2 trong `model_defect_report.md`/`tickets/TK-2.md`; `tickets/TK-5.md` và báo cáo cũng ghi rõ audit CVAT lo5 bị xóa nên chưa đủ dấu vết kiểm chứng.
+- P1 sửa lỗi validator `team_members`: MSSV của nhóm có chữ `A`, nên regex chỉ chấp nhận chữ/số thay vì chỉ chấp nhận số. `team_members(Path('.'))` hiện đọc đủ 4 MSSV.
+- P1 tạo task CVAT D25 còn thiếu cho cả 6 lô, IDs `84`–`89`, và nạp pre-label: 220/145/183/170/182/192 box tương ứng. `check_setup.py --data data --cvat-url http://localhost:8080` thành công.
+- P1 rút sẵn worklist QC có seed `DTH`, 60 box (lo1=10, lo2=8, lo3=10, lo4=8, lo5=13, lo6=11; mỗi lô tối thiểu 8), từ các tệp cuối hiện có; tệp cục bộ `local/qc_worklist.csv` còn trống cột reviewer/code/level/note. CVAT API có thể đăng nhập và liệt kê task, nhưng Computer Use native pipe không khởi tạo được nên P1 chưa xem trực quan, chưa ghi QC hay sửa lo6 theo suy đoán.
+- Các checkpoint `plan`, `script`, `audit` đều qua khi chạy với `PYTHONIOENCODING=utf-8`. `lock`/`submit` chưa thể chốt: còn thiếu review QC thực, `qc.csv`, `decision.md`, `diagnosis.json`, slide/PDF và báo cáo cá nhân của các thành viên khác. P1 đã tạo báo cáo cá nhân mình; chưa push theo yêu cầu.

@@ -2,7 +2,7 @@
 
 ## 1. Tóm tắt
 
-Trong 6 lô pre-label (`lo1`–`lo6`, tổng 1.132 box trong bán kính 50 m), script và kiểm chứng CVAT xác định **4 lô có lỗi cả lô rõ rệt** (`lo1`: `L-XY` dịch ngang toàn bộ 220 box; `lo3`: `L-YAW` quay ngược 180° toàn bộ 38 Cyclist; `lo4`: `L-SIZE` co nhỏ ~0,85× toàn bộ 135 Car; `lo6`: `L-Z` nâng cao độ đáy `+0,52` đến `+0,87 m` trên cả 3 class) và **2 lô không có lỗi cả lô** (`lo2`, `lo5`, chỉ có lỗi lẻ của model và box ma FP). Nhóm đã sửa thành công bằng `scripts/fix_lot.py` cho **`lo1`** (`dx=-0,35, dy=+0,35 m`, giảm `E6` từ `18 → 5`, `median_xy_dist` Cyclist `0,316 → 0,108 m`), **`lo3`** (`--class Cyclist --dyaw +3,1416`, sạch `L-NONE`, tỷ lệ quay ngược giảm `41,2% → 17,6%`) và **`lo4`** (`--class Car --scale-l/w/h 1,1765 --keep-base`, sạch `L-NONE`, cờ `E3` giảm `48 → 1`). Lô **`lo6`** đã xác định rõ dấu hiệu `L-Z` (`135` cờ `E2`) và đang chờ P1 mở CVAT xác minh góc nhìn bên để áp phép dịch `dz`; lô **`lo5`** đã được P4 mở kiểm chứng 5 box xác nhận các cờ `Pedestrian` là FP lẻ.
+Trong 6 lô pre-label (`lo1`–`lo6`, tổng **1.060 box trong bán kính 50 m** trên 1.092 box toàn bộ), batch script và các lượt CVAT còn dấu vết nhận diện **4 lô có cờ lỗi cả lô** (`lo1`: `L-XY`; `lo3`: `L-YAW`; `lo4`: `L-SIZE`; `lo6`: `L-Z`). Batch sau sửa cho `lo3`, `lo4`, `lo5` là `L-NONE`; các dòng CVAT lo5 cũ P4 dùng để xác nhận FP đã bị xóa khỏi audit log (`1823b95`), nên cần phục hồi bằng chứng gốc trước khi chốt mã FP. Nhóm đã sửa thành công bằng `scripts/fix_lot.py` cho **`lo1`** (`dx=-0,35, dy=+0,35 m`, `E6` `18 → 5`, median XY Cyclist `0,316 → 0,108 m`), **`lo3`** (`--class Cyclist --dyaw +3,1416`, `L-NONE`, yaw ngược `41,2% → 17,6%`) và **`lo4`** (`--class Car --scale-l/w/h 1,1765 --keep-base`, `L-NONE`, cờ `E3` `48 → 1`). Lô **`lo6`** còn cờ `L-Z` (`135` cờ `E2`) và chưa có phép sửa `dz` hay xác minh CVAT.
 
 ## 2. Lỗi theo class × khoảng cách × batch
 
@@ -24,9 +24,9 @@ Số liệu dưới dạng `số box có cờ / tổng box (chi tiết mã cờ 
 | lo4 | Car | 17/28 (E2:10, E3:15) | 24/51 (E2:14, E3:18, E6:4) | 24/56 (E2:12, E3:15, E6:5) | `flags.csv` (`48/135` E3), `batch_report.json` (`L-SIZE`), `audit_log.csv` d.22–24 |
 | lo4 | Cyclist | 3/4 (E2:3) | 10/16 (E2:10) | 1/10 (E2:1) | `flags.csv` (`0` E3), `audit_log.csv` d.25 (đối chứng OK) |
 | lo4 | Pedestrian | 0/0 (-) | 0/2 (-) | 2/3 (E2:2, E3:1) | `flags.csv` (mẫu nhỏ `n=5`) |
-| lo5 | Car | 8/29 (E2:8) | 17/36 (E2:13, E6:8) | 16/58 (E2:15, E6:2) | `flags.csv`, `audit_log.csv` d.16–17 (`p4` OK, `p9` box ma `E6`) |
+| lo5 | Car | 8/29 (E2:8) | 17/36 (E2:13, E6:8) | 16/58 (E2:15, E6:2) | `flags.csv`, `fix_log.csv`; các dòng audit CVAT lo5 không còn trong `audit_log.csv` sau commit `1823b95` |
 | lo5 | Cyclist | 3/4 (E2:3) | 9/24 (E2:9) | 6/21 (E2:6) | `flags.csv`, `batch_report.json` (`med_gdiff=0,026 m`) |
-| lo5 | Pedestrian | 2/2 (E2:2, E3:1) | 3/6 (E2:3, E3:1) | 2/2 (E2:2, E3:1) | `flags.csv`, `batch_report.json` (`n=10`), `audit_log.csv` d.13–15 (3 box FP) |
+| lo5 | Pedestrian | 2/2 (E2:2, E3:1) | 3/6 (E2:3, E3:1) | 2/2 (E2:2, E3:1) | `flags.csv`, `batch_report.json` (`n=10`); P4 từng ghi nhận 3 box FP nhưng các dòng CVAT lo5 đã bị xóa khỏi `audit_log.csv` (`1823b95`) |
 | lo6 | Car | 29/32 (E2:29, E6:1) | 32/51 (E2:32, E6:3) | 32/45 (E2:30, E6:4) | `flags.csv` (`91/128` E2), `batch_report.json` (`L-Z +0,518 m`) |
 | lo6 | Cyclist | 9/9 (E2:9) | 25/31 (E2:25) | 6/19 (E2:6) | `flags.csv` (`40/59` E2), `batch_report.json` (`L-Z +0,555 m`) |
 | lo6 | Pedestrian | 0/0 (-) | 2/3 (E2:2) | 2/2 (E2:2) | `flags.csv` (`4/5` E2), `batch_report.json` (`L-Z +0,873 m`) |
@@ -43,7 +43,7 @@ Số liệu dưới dạng `số box có cờ / tổng box (chi tiết mã cờ 
 | lo2 | model | Không có lỗi cả lô đồng nhất (`Car` `4,39 × 1,83 × 1,56 m`, `E3=1,6%`; `Truck` và `Car` kiểm chứng `OK` ở `audit_log.csv` d.9–10). Ba box `Cyclist` bị `E3` (`s01f05/p3, p5`, `s01f44/p6`) lệch kích thước không cùng chiều/tỷ lệ → sai số lẻ tự nhiên của model. |
 | lo3 | quy trình | Chỉ riêng toàn bộ 38 box `Cyclist` bị đảo ngược yaw `+180°` (`7/17 = 41,2%` lệch `>135°` so với `Car` trong `8 m`), trong khi `Car` đúng hướng; `audit_log.csv` d.18–21 xác nhận 4/4 `Cyclist` quay ngược trên camera và phép `--dyaw +3,1416` đưa lô về `L-NONE` (`3/17 = 17,6%`). Đây là lỗi quy ước hướng / hậu xử lý riêng class `Cyclist` trong quy trình xuất lô. |
 | lo4 | quy trình | Chỉ riêng toàn bộ 135 box `Car` bị co nhỏ đồng đều ~`0,85×` trên cả 3 chiều (`3,54 × 1,49 × 1,27 m`, `100%` ngoài Bảng 4.3, `48` cờ `E3`), trong khi đáy box vẫn sát mặt đất (`med(p05-bot)=-0,006 m`) và `Cyclist` hoàn toàn bình thường (`0` cờ `E3`, đối chứng `s02f06/p29` `OK` ở `audit_log.csv` d.25). Phép phóng `1,1765×` + `--keep-base` đưa `E3` từ `48 → 1` và nóc xe khớp LiDAR (`-0,100 m`). |
-| lo5 | model | `Car` và `Cyclist` không lệch cả lô (`med_gdiff` `+0,143 m` và `+0,026 m`, `0` cờ `E3`). Cờ `L-Z`/`L-SIZE` trên `Pedestrian` (`n=10`) và cờ `E6` ở `Car` (`s01f18/p9`, `score=0,92`, `0 pts`) đều do model sinh box ma / FP lẻ, đã xác nhận trên 4 box ở `audit_log.csv` d.13–17. |
+| lo5 | model | `Car` và `Cyclist` không lệch cả lô (`med_gdiff` `+0,143 m` và `+0,026 m`, `0` cờ `E3`). P4 từng ghi nhận các cờ `L-Z`/`L-SIZE` trên `Pedestrian` (`n=10`) và cờ `E6` ở `Car` (`s01f18/p9`, `score=0,92`, `0 pts`) là FP lẻ; `fix_log.csv` ghi xóa 4 box, nhưng các dòng CVAT làm bằng chứng đã bị xóa khỏi `audit_log.csv` (`1823b95`), nên chưa thể kiểm chứng độc lập từ repo hiện tại. |
 | lo6 | cảm biến | Toàn bộ 3 class (`Car` `+0,518 m`, `Cyclist` `+0,555 m`, `Pedestrian` `+0,873 m`) bị nâng cao đồng loạt so với mặt đất ngay cả ở `< 15 m` (`29/32` Car và `9/9` Cyclist bị `E2`, tổng `135` cờ `E2` trong `flags.csv`), cho thấy sai lệch hiệu chuẩn cao độ `z` / mặt phẳng nền khi đồng bộ cảm biến (hoặc quy trình áp sai offset `z` cho cả lô). |
 
 ## 4. So với Day 24
@@ -56,7 +56,7 @@ Số liệu dưới dạng `số box có cờ / tổng box (chi tiết mã cờ 
 
 ## 5. Chưa xem
 
-- **`lo6` (cả 3 class):** Script đã chỉ rõ `L-Z` (`135` cờ `E2`) và `L-YAW` (`10/27 = 37,0%`), nhưng đến mốc viết T5 (17:05) P1 chưa hoàn tất mở CVAT vòng 2 để xác minh góc nhìn bên và chạy `fix_lot.py --dz` (do chờ thống nhất máy giữ task CVAT `lo1`–`lo6`).
-- **Xác minh vòng 3 độc lập cho `lo1` (`Cyclist`), `lo2`, `lo3`, `lo4`, `lo5`:** P2 đã mở 2 box `Car` xác minh `lo1_fixed.json` (`s04f15/p1`, `s05f39/p15`), nhưng chưa mở box `Cyclist` trên `lo1_fixed.json` để kiểm chứng cờ `L-Z` mới (`median_ground_diff = 0,314 m`, sát ngưỡng `0,30 m`) và cờ `L-YAW` (`25,7%`). Các bản sửa `lo3_fixed.json`, `lo4_fixed.json` đang chờ P4 xác minh 2 box vòng 3; `lo5_fixed.json` P4 vừa đẩy lên cần xuất lại đúng định dạng khóa `frames` và chờ P1 xác minh vòng 3.
+- **`lo6` (cả 3 class):** Batch report chỉ rõ `L-Z` (`135` cờ `E2`) và `L-YAW` (`10/27 = 37,0%`); P1 chưa xem góc nhìn bên trên CVAT và chưa áp `fix_lot.py --dz`. Task D25 lo6 đã tạo (ID 89), nhưng chưa có review box.
+- **Xác minh vòng 3 độc lập:** P2 đã mở 2 box Car xác minh `lo1_fixed.json`, nhưng chưa kiểm Cyclist có cờ `L-Z` mới (`0,314 m`) và `L-YAW` (`25,7%`). `lo3_fixed.json`/`lo4_fixed.json` vẫn chờ P4 kiểm 2 box khác mỗi lô. `lo5_fixed.json` đã được P2 xuất lại đúng định dạng (`6eb3b14`), nhưng P1 chưa xác minh trực quan do Computer Use desktop không khởi tạo được; không thay review CVAT bằng kết quả suy đoán.
 - **Vùng bị che khuất / lỗi `E5` (thiếu box) và `E8` (occluded) trên diện rộng:** Script chỉ đo trên box có sẵn và ngân sách 40 lượt soi không đủ rà toàn bộ vật bị bỏ sót trên cả 36 frame; phần này sẽ được kiểm tra bổ sung ở mẫu QC ngẫu nhiên `≥ 60` box (T6) trong bán kính `50 m`.
 - **Các box ngoài bán kính `50 m` và class mẫu rất nhỏ (`lo2/Bus n=2`, `lo4/Pedestrian n=5`, `lo6/Pedestrian n=5`):** Ngoài phạm vi chấm chính (`≤ 50 m`) hoặc chưa đủ cỡ mẫu để kết luận lỗi cả lô.

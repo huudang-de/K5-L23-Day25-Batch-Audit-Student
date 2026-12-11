@@ -53,7 +53,8 @@ def team_members(repo):
                 continue
             if not any(cells):
                 continue
-            if len(cells) != 4 or not re.fullmatch(r"[0-9]+", cells[0]) or not all(cells):
+            # Student IDs in this course can contain letters (for example, 2A202603300).
+            if len(cells) != 4 or not re.fullmatch(r"[A-Za-z0-9]+", cells[0]) or not all(cells):
                 raise ValueError("TEAM.md: điền MSSV, họ và tên, mã vai và phần việc cho mỗi thành viên")
             rows.append(cells[0])
     if not rows:

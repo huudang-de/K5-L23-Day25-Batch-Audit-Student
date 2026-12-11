@@ -16,6 +16,18 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | 2A202603306 | Vũ Hữu Hưng | P3 | Chủ sở hữu `audit_log.csv`, `fix_log.csv`, ngân sách audit; T3 rà bảng class × lô và ghi ví dụ cảnh báo bỏ sót/nhầm; T5 viết báo cáo lỗi model và tickets; T6 kiểm tra nhật ký/QC; T8 viết báo cáo nhóm |
 | 2A202603314 | Bạch Đăng Ngọc Tuấn | P4 | Chủ sở hữu phân công task/máy cùng P1; T6 rút mẫu và tổng hợp QC, `decision.md`, `diagnosis.json`; T7 cập nhật slide; T8 đóng gói slide/hồ sơ và chạy checkpoint nộp |
 
+## Task CVAT trên máy DTH
+
+| Phần | Task CVAT |
+| --- | --- |
+| T1, frame `s01f11` | 83 (`D25-DTH-T1-s01f11`) |
+| lo1 | 84 (`D25-DTH-lo1`) |
+| lo2 | 85 (`D25-DTH-lo2`) |
+| lo3 | 86 (`D25-DTH-lo3`) |
+| lo4 | 87 (`D25-DTH-lo4`) |
+| lo5 | 88 (`D25-DTH-lo5`) |
+| lo6 | 89 (`D25-DTH-lo6`) |
+
 ## Chia vòng nhóm 4 người
 
 | Vòng | P1 | P2 | P3 | P4 |
