@@ -46,4 +46,4 @@ Hiện chưa mở box nào thuộc sáu lô này. T1 dùng một frame Day 24 ri
 
 ## 5. Thay đổi sau khóa
 
-- Chưa có.
+- 16:14 · Rà soát P1 trên `47e4cb6`: ghi nhận code T3 hiện khác một số ngưỡng/cách đo trong kế hoạch gốc; đây là ghi nhận sai khác, **chưa được xem là cả nhóm đã duyệt sửa giả thuyết**. Xem chi tiết và việc cần P2/P3 xác nhận trong `script_note.md`. Trước checkpoint `script`, P2 cần xác nhận giữ các thay đổi này hay chỉnh code để khớp kế hoạch; nếu giữ, cả nhóm cần chốt lý do và đánh giá tác động trước khi diễn giải cờ batch.
