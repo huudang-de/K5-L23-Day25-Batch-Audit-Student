@@ -49,7 +49,7 @@ Vai trò chính theo dõi tiến độ và gom đầu ra; cả nhóm cùng xem b
 
 | Ngày | Việc đã làm | Kết quả |
 | --- | --- | --- |
-| 2026-12-11 | Cập nhật TEAM.md từ thông tin nhóm Day 24 và lập kế hoạch kiểm định. | Nhóm DTH/L2B; checkpoint plan đạt; đã push commit fb49c81. Còn thiếu MSSV của hungnv0903, hungvu208 và Tuan-Bach. |
+| 2026-12-11 | Cập nhật TEAM.md từ thông tin nhóm Day 24 và lập kế hoạch kiểm định. | Nhóm DTH/L2B; checkpoint plan đạt; đã push commit fb49c81. P3 đã bổ sung thông tin; còn thiếu MSSV của P2 (hungnv0903) và P4 (Tuan-Bach). |
 | 2026-12-11 | T1 trên frame s01f11 với cấu hình PointPillars Day 14; tạo task CVAT D25-DTH-T1-s01f11 (ID 83) và xử lý 10 box đầu theo CSV tham chiếu. | Giữ 8, sửa 1, xóa 1, thêm Bus 1. Cost pre-label → bản sửa 1,8; pre-label → tham chiếu 3,2; bản sửa → tham chiếu 1,4. Thời gian lao động không được đo. |
 | 2026-12-11 | Chạy checks.py Day 24 trên pre-label. | 5 cờ: E1 tại p4, p5, p8, p11; E3 tại p6. CSV tham chiếu có Bus mà pre-label bỏ sót. |
 
