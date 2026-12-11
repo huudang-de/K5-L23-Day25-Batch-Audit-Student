@@ -10,3 +10,8 @@ lo2,s01f44,p13,Truck,2,P2,Y,OK,,box,N,om khit thung xe 0.05-0.15m dung huong cam
 lo2,s01f05,p14,Car,2,P2,Y,OK,,box,N,om sat than xe dung huong khong vuot box
 lo1,s04f15,p1,Car,3,P2,Y,OK,,batch,Y,xac minh sau sua dx=-0.35 dy=+0.35: pp_id=64 om khit 100% cum diem khong chong lan dung huong
 lo1,s05f39,p15,Car,3,P2,Y,OK,,batch,Y,xac minh sau sua dx=-0.35 dy=+0.35: pp_id=178 om sat bien XY va day hop dat chuan
+lo5,s01f18,p21,487,Pedestrian,Y,P4,"Kiem tra co L-Z/L-SIZE (E2+E3, 14.2m)","Khong phai Pedestrian (FP); khong phai lech Z toan lo",xoa
+lo5,s01f40,p29,634,Pedestrian,Y,P4,"Kiem tra co L-Z (E2, 7.0m)","Khong phai Pedestrian (FP); khong phai lech Z toan lo",xoa
+lo5,s05f19,p7,885,Pedestrian,Y,P4,"Kiem tra co L-Z/L-SIZE (E2+E3, 20.6m)","Khong phai Pedestrian (FP); khong phai lech Z toan lo",xoa
+lo5,s01f18,p4,578,Car,Y,P4,"Doi chung Car sach (11.1m)","Dung la Car, khong lech lo",giu
+lo5,s01f18,p9,338,Car,Y,P4,"Kiem tra E6 (score=0.92, 0 pts)","Khong phai Car (xac nhan loi E6 FP 0 pts)",xoa
