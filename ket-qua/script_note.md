@@ -48,3 +48,13 @@ Cập nhật lúc 16:36 (+07) dựa trên rà soát của P1 ở mục 4:
 2. **Giới hạn của `flags.csv` về E1 và E6:**
    - **Không có `E1` theo từng box:** `src/batch_checks.py` chỉ chạy `rule_base` (`E2`), `rule_size` (`E3`), `rule_points` (`E6`). Không coi `L-YAW` hay `flags.csv` là thống kê đầy đủ `E1–E8`; `E1` chỉ kiểm tra qua camera/CVAT ở T4 và QC T6.
    - **Diễn giải cờ `E6` từ `rule_points`:** Mọi dòng `E6` trong `flags.csv` chỉ là **cảnh báo box ít hơn 5 điểm LiDAR** (có thể do vật ở xa hoặc bị che), **không phải xác nhận box ma** trước khi mở CVAT đối chiếu ảnh camera (ví dụ ở `lo1`, `13/18` cờ `E6` thực chất do box bị dịch XY chứ không phải box ma).
+
+## 6. T4 vòng 1: P1 đọc báo cáo lo1/lo2
+
+Rà báo cáo gốc và sau sửa của commit `7a613ae` lúc 16:42 (+07), theo phân công vòng 1. Đây là rà báo cáo, không phải lượt mở box CVAT.
+
+- **lo1 trước sửa:** `L-XY` ở Cyclist (`median_xy_dist=0,316 m`, `n=65`) và `L-YAW` (`9/35=25,7%`). Sau dịch XY của P2, `L-XY` không còn trong báo cáo nhưng **xuất hiện `L-Z` ở Cyclist** (`median_ground_diff=0,314 m`, `n_ground=67`, chỉ hơn ngưỡng 0,30 m một chút); `L-YAW` vẫn còn `9/35`. Hai box kiểm tra sau sửa do P2 là Car, nên chưa xác minh được tín hiệu L-Z mới ở Cyclist.
+- **lo2:** `L-SIZE` do Cyclist (`e3_ratio=8/30=26,7%`, ngoài Bảng 4.3 gốc `14/30=46,7%`). Car có `49,2%` ngoài bảng gốc nhưng `e3_ratio=1,6%`, nên không nên gộp hai chỉ số thành cùng loại lỗi; Truck/BUS có mẫu nhỏ (`n=8`, `n=2`) và không đủ ngưỡng kết luận batch. Nhật ký P2 ghi ba Cyclist được mở cùng một Car và một Truck đối chứng.
+- **Ngân sách lo2:** kế hoạch cho tối đa 4 lượt mở ở vòng 2, nhưng `audit_log.csv` hiện có 5 box lo2 ở `pass=2` (đã vượt phần phân bổ vòng 2 một lượt). Tổng mở hiện là 11/40; lo2 còn thiếu hai lượt xác minh vòng 3 theo kế hoạch. Cần ghi/giải trình phần vượt phân bổ trước khi dùng thêm lượt.
+- **Bàn giao xác minh lo1:** `audit_log.csv` ghi hai box `pass=3` do P2 mở; bảng luân chuyển giao vòng 3 lo1/lo2 cho P3. Coi hai box của P2 là bằng chứng bổ sung; P3 vẫn cần làm lượt độc lập theo đúng vòng được giao, đặc biệt kiểm tra lại Cyclist có cờ L-Z.
+- **Khả năng tiếp tục của P1:** dữ liệu `data/lo6` có sẵn, nhưng danh sách task CVAT hiện chỉ có task 83 T1; chưa có task gốc cho lo1–lo6. Vì quy tắc nhóm yêu cầu một task gốc cho mỗi lô và một máy chung, P1 chưa tạo task trùng để mở lo6; chờ P4 xác nhận task/máy.
