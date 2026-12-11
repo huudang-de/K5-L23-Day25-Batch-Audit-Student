@@ -1,0 +1,13 @@
+# TK-3 · Lô lo4 bị co nhỏ đồng loạt ~0,85× kích thước cả 3 chiều trên toàn bộ 135 box Car
+
+- **Mã:** TK-3
+- **Batch:** lo4
+- **Mức:** nang
+- **Trạng thái:** mở (Coach ghi: tiếp nhận / cần thêm bằng chứng / từ chối)
+- **Kiểu:** L-SIZE
+- **Hiện tượng:** Toàn bộ `135` box `Car` trong `lo4` bị co nhỏ hệ thống ~`0,85×` trên cả dài, rộng, cao (`trung vị 3,54 × 1,49 × 1,27 m` so với `4,05 × 1,73 × 1,49 m` ở các lô PointPillars khác), khiến `100%` Car nằm ngoài Bảng 4.3 và `48/135` (`35,6%`) vi phạm `E3`, trong khi `30` box `Cyclist` cùng lô vẫn bình thường (`0` cờ `E3`).
+- **Bằng chứng:** `ket-qua/batch_report.json` (mục `lo4 / L-SIZE`: `median_lwh_car = [3,54, 1,486, 1,274]`, `out_table43_ratio_car = 1,0`, `e3_ratio_car = 0,356`); `ket-qua/flags.csv` (`48` cờ `E3` trên `lo4/Car` phân bố đều mọi khoảng cách `<15 m: 15/28`, `15–30 m: 18/51`, `30–50 m: 15/56`, so với chỉ `0–1` cờ `E3` ở `Car` của 5 lô còn lại); kiểm tra điểm LiDAR cho thấy đỉnh cụm điểm xe tràn trên nóc box `+0,127 m` (`40/52` xe tầm `5–25 m`) trong khi đáy box vẫn sát mặt đất (`-0,006 m`); `ket-qua/audit_log.csv` dòng 22–25 (`P3` xác nhận 3/3 `Car` bị nhỏ hơn cụm điểm thân xe ~`15%` cả 3 chiều và 1 `Cyclist` đối chứng `s02f06/p29` vừa khít `OK`).
+- **Ví dụ:** `s03f52`, `p15` (`pp_id=31`, Car `9,5 m`, `3,55 × 1,55 × 1,28 m`, `361 pts`); `s02f06`, `p26` (`pp_id=255`, Car `9,7 m`, `3,02 × 1,41 × 1,24 m`, cờ `E3`); `s02f27`, `p9` (`pp_id=324`, Car `11,7 m`, `3,54 × 1,49 × 1,26 m`); đối chứng sạch `s02f06`, `p29` (`pp_id=782`, Cyclist `14,0 m`, `1,76 × 0,70 × 1,70 m`).
+- **Tác động:** Ảnh hưởng toàn bộ `135` box `Car` của `lo4` (`79%` tổng số box của lô). Nếu Release bản gốc, mọi cạnh hộp `Car` đều hụt `0,25–0,65 m` so với thân xe thật (`E3`), gây cắt mất điểm nóc/thân xe (làm tăng `E6` lên `9` box) và sai nghiêm trọng IoU 3D khi huấn luyện/đánh giá.
+- **Đề nghị:** Kiểm tra lại bước cấu hình anchor/hậu xử lý kích thước riêng cho class `Car` trong pipeline xuất pre-label `lo4` (loại bỏ hệ số co nhầm `~0,85`), và đặt cổng kiểm tra tự động chặn lô khi trung vị `l, w, h` của `Car` rơi khỏi Bảng 4.3 `> 80%`.
+- **Đã làm:** P3 đã sửa toàn bộ `135` box `Car` trong `ket-qua/lo4_fixed.json` bằng `scripts/fix_lot.py --class Car --scale-l 1.1765 --scale-w 1.1765 --scale-h 1.1765 --keep-base` (`1 / 0,85 = 1,1765`), đưa trung vị Car về `4,16 × 1,75 × 1,50 m`, tỷ lệ trong Bảng 4.3 từ `0% → 64%`, cờ `E3` giảm `48 → 1` (`0,7%`), cờ `E6` giảm `9 → 3`, đỉnh LiDAR nằm gọn `-0,100 m` dưới nóc box và đáy giữ nguyên `-1,70 m`, sạch về `L-NONE` trong `batch_report_sau_sua.json`. Còn lại: chờ P4 xác minh 2 box khác ở vòng 3 trước khi khóa bài.
