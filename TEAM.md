@@ -11,10 +11,10 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| 2A202603300 | Nguyễn Hữu Đăng | P1 | Điều phối, kế hoạch, T1, tổng hợp quyết định |
-|  | hungnv0903 | P2 | Script batch và phép sửa |
-| 2A202603306 | Vũ Hữu Hưng | P3 | Nhật ký audit/fix, báo cáo lỗi model, phiếu lỗi |
-| 2A202603314| Bạch Đăng Ngọc Tuấn | P4 | QC, quyết định 6 lô, slide và hồ sơ nộp |
+| 2A202603300 | Nguyễn Hữu Đăng | P1 | Điều phối; T1/T2; T3 rà công thức, ngưỡng và kết quả so với README/kế hoạch; T4 rà tiêu chí; T5 rà số liệu; T6 duyệt quyết định; T7 tổng hợp slide 4; T8 rà nội dung và điều phối nộp |
+|  | hungnv0903 | P2 | Chủ sở hữu `src/batch_checks.py`, `scripts/fix_lot.py` và báo cáo batch; triển khai/chạy script T3, xử lý phản hồi rà soát; chạy batch sau sửa T4 và xác nhận tệp cuối ở T6 |
+| 2A202603306 | Vũ Hữu Hưng | P3 | Chủ sở hữu `audit_log.csv`, `fix_log.csv`, ngân sách audit; T3 rà bảng class × lô và ghi ví dụ cảnh báo bỏ sót/nhầm; T5 viết báo cáo lỗi model và tickets; T6 kiểm tra nhật ký/QC; T8 viết báo cáo nhóm |
+| 2A202603314 | Bạch Đăng Ngọc Tuấn | P4 | Chủ sở hữu phân công task/máy cùng P1; T6 rút mẫu và tổng hợp QC, `decision.md`, `diagnosis.json`; T7 cập nhật slide; T8 đóng gói slide/hồ sơ và chạy checkpoint nộp |
 
 ## Chia vòng nhóm 4 người
 
@@ -30,5 +30,15 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | Phụ trách script: `batch_checks.py`, `fix_lot.py` | P2 |
 | Phụ trách nhật ký: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi | P3 |
 | Phụ trách QC: QC ≥ 60 box, `qc.csv`, `decision.md`; slide và hồ sơ nộp | P4 |
+
+## Chia đầu việc T3 (không gộp chung mục “rà soát”)
+
+| Người | Việc cụ thể | Đầu ra / bàn giao |
+|---|---|---|
+| hungnv0903 (P2) | Bổ sung các quy tắc còn thiếu vào `src/batch_checks.py`; chạy đủ 6 lô; nhận và xử lý nhận xét của P1/P3; hoàn thiện ghi chú và checkpoint. | `src/batch_checks.py`, `ket-qua/batch_report.json`, `ket-qua/flags.csv`, `ket-qua/script_note.md`; kết quả `python -m labkit --checkpoint script`. |
+| Nguyễn Hữu Đăng (P1) | Đối chiếu công thức/ngưỡng của script với `README.md` và `ket-qua/audit_plan.md`; kiểm tra kết luận có vượt quá bằng chứng không; ghi từng lỗi cần sửa kèm file/dòng hoặc lô/class. | Danh sách nhận xét cụ thể gửi P2; xác nhận sau khi nhận bản cập nhật. |
+| Vũ Hữu Hưng (P3) | Soát bảng batch theo class × lô; tìm cảnh báo có vẻ bỏ sót hoặc nhầm và chọn ví dụ cụ thể để kiểm tra; ghi rõ frame/box và mã E. | Các ví dụ có bằng chứng trong `ket-qua/script_note.md`, bàn giao P2/P1 trước khi chốt checkpoint. |
+
+Nguyên tắc bàn giao: P2 là người sửa mã và chịu trách nhiệm chạy checkpoint; P1/P3 là hai lượt rà soát riêng với phạm vi trên. P1/P3 không cùng ghi một nhận xét chung chung kiểu “đã review”; mỗi nhận xét phải chỉ rõ chỉ số hoặc ví dụ cần sửa/giải thích.
 
 Làm lô nào thì ngồi máy giữ task của lô đó; máy chung giữ đủ 6 lô (xem [RULES](RULES.md)). Mỗi người ghi một quyết định mình đã đổi sau khi mở box, đưa vào slide 4.
