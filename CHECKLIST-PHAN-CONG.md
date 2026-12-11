@@ -16,6 +16,7 @@ Vai trò chính theo dõi tiến độ và gom đầu ra; cả nhóm cùng xem b
 ## Trước lab
 
 - [ ] Cả nhóm: clone fork, cài requirements, chạy python check_setup.py.
+- [x] P1: xác nhận mã nhóm/lớp DTH/L2B và cập nhật TEAM.md; MSSV ba thành viên còn lại chưa có.
 - [ ] P1 + P4: chia task CVAT và máy giữ từng lô; thống nhất máy chung có đủ dữ liệu 6 lô.
 - [ ] P2: xác nhận đủ 6 lô và chạy được src/batch_checks.py.
 - [x] P3: tạo ket-qua/tickets/ và local/; chép các mẫu cần dùng vào ket-qua/.
@@ -25,8 +26,8 @@ Vai trò chính theo dõi tiến độ và gom đầu ra; cả nhóm cùng xem b
 
 | Chặng | Người chính | Việc cần hoàn tất |
 | --- | --- | --- |
-| T1 · Đo mốc (14:10–14:40) | P1, P3 ghi chép | [ ] Chuẩn bị frame Day 24 và local/day24_v1.csv.<br>[ ] Tạo/nhận pre-label, xử lý 10 box đầu trên CVAT; ghi box giữ/sửa/xóa và vật bị bỏ sót.<br>[ ] Chạy 3 phép tính cost, hoàn thành ket-qua/prelabel_report.md.<br>[ ] Box nào thuộc 6 lô hôm nay phải ghi vào audit_log.csv, tính vào ngân sách 40. |
-| T2 · Kế hoạch (14:40–15:00) | P1, cả nhóm duyệt | [ ] Viết giả thuyết có thể bác bỏ, chỉ số, cách chọn box và điều kiện dừng.<br>[ ] Phân bổ tối đa 40 lượt soi, tính cả T1.<br>[ ] Chạy checkpoint plan; commit và **push ket-qua/audit_plan.md trước 15:00**.<br>[ ] Thay đổi sau hạn phải ghi thời gian và lý do. |
+| T1 · Đo mốc (14:10–14:40) | P1, P3 ghi chép | [x] Chọn frame s01f11 phần L1 Day 24; chép ref_L1.csv thành local/day24_v1.csv.<br>[x] Tạo pre-label và task CVAT 83; rà 10 box đầu: giữ 8, sửa pp_id=1, xóa pp_id=8; thêm Bus bị bỏ sót.<br>[x] Chạy 3 phép cost; hoàn thành ket-qua/prelabel_report.md.<br>[x] T1 dùng frame Day 24, không mở box thuộc 6 lô D25 nên không tiêu ngân sách 40. |
+| T2 · Kế hoạch (14:40–15:00) | P1, cả nhóm duyệt | [x] Viết giả thuyết có thể bác bỏ, chỉ số, cách chọn box và điều kiện dừng.<br>[x] Phân bổ tối đa 40 lượt soi: 36 theo lô, 4 dự phòng chung.<br>[x] Checkpoint plan đạt; commit/push ket-qua/audit_plan.md (fb49c81).<br>[x] Cập nhật mã nhóm DTH và lớp L2B trong TEAM.md. |
 | T3 · Script (15:00–15:50) | P2, P1/P3 rà soát | [ ] Hoàn thiện quy tắc theo class: kích thước/Bảng 4.3, độ cao đáy/mặt đất, tâm box/điểm LiDAR, dấu hiệu Cyclist quay ngược, cảnh báo E.<br>[ ] Chạy đủ 6 lô; lưu batch_report.json và flags.csv nếu có.<br>[ ] Ghi chỗ bỏ sót/cảnh báo nhầm trong script_note.md; chạy checkpoint script. |
 | T4 · Audit, sửa, xác minh (15:50–16:45) | Cả nhóm; P3 giữ nhật ký | [ ] Theo vòng luân chuyển bên dưới; mỗi lần mở box ghi opened=Y, mã reviewer, lô và lý do vào audit_log.csv (tổng không quá 40).<br>[ ] Ghi phép sửa, phạm vi, lý do, số liệu trước/sau và box xác minh vào fix_log.csv.<br>[ ] Sau sửa, mở ít nhất 2 box khác để xác minh; chuyển JSON đã sửa về máy chung.<br>[ ] P2 chạy batch sau sửa; P3 tổng hợp audit; chạy checkpoint audit. |
 | T5 · Báo cáo lỗi model (16:45–17:10) | P3, P1 rà soát | [ ] Hoàn thành model_defect_report.md với số liệu class × khoảng cách × lô, nguyên nhân gốc và đối chiếu Day 24.<br>[ ] Tạo ít nhất 3 phiếu tickets/TK-*.md, mỗi phiếu có số liệu và ví dụ frame/box.<br>[ ] Dùng mã vai, không ghi tên thật trong mô tả lỗi. |
@@ -43,6 +44,14 @@ Vai trò chính theo dõi tiến độ và gom đầu ra; cả nhóm cùng xem b
 | 3 · Xác minh sau sửa | lo5 | lo6 | lo1, lo2 | lo3, lo4 |
 
 Đến lượt thì sang máy đang giữ task của lô, không tạo task mới. Người nhận ghi mã vai của mình vào nhật ký.
+
+## Nhật ký công việc P1
+
+| Ngày | Việc đã làm | Kết quả |
+| --- | --- | --- |
+| 2026-12-11 | Cập nhật TEAM.md từ thông tin nhóm Day 24 và lập kế hoạch kiểm định. | Nhóm DTH/L2B; checkpoint plan đạt; đã push commit fb49c81. Còn thiếu MSSV của hungnv0903, hungvu208 và Tuan-Bach. |
+| 2026-12-11 | T1 trên frame s01f11 với cấu hình PointPillars Day 14; tạo task CVAT D25-DTH-T1-s01f11 (ID 83) và xử lý 10 box đầu theo CSV tham chiếu. | Giữ 8, sửa 1, xóa 1, thêm Bus 1. Cost pre-label → bản sửa 1,8; pre-label → tham chiếu 3,2; bản sửa → tham chiếu 1,4. Thời gian lao động không được đo. |
+| 2026-12-11 | Chạy checks.py Day 24 trên pre-label. | 5 cờ: E1 tại p4, p5, p8, p11; E3 tại p6. CSV tham chiếu có Bus mà pre-label bỏ sót. |
 
 ## Trước mỗi lần push
 
