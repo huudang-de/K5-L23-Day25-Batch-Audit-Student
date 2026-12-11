@@ -1,4 +1,4 @@
-lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
+﻿lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
 lo1,s01f29,p2,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,OK,,pp_id=122 score=0.97 om khit than xe khop cam03
 lo1,s01f29,p6,Car,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,E6,nang,pp_id=313 score=0.17 long box trong chong goc Car
 lo1,s01f29,p30,Cyclist,ed28e8d7509afd9216444cefba7cbcfb89dc1386c9af6748c8f7df011a8e927c,P2,E6,nang,pp_id=965 score=0.28 bat nham hang rao/bui cay
@@ -35,27 +35,27 @@ lo4,s03f52,p31,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656
 lo4,s03f52,p37,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,E6,nang,pp_id=677 18.8m long box rong bat nham lan can trang va le co tren cam09 khong co Car
 lo4,s04f07,p12,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,E2,nhe,pp_id=580 25.4m khop xe SUV trang tren cam01 dung huong/kich thuoc sau sua nhung day box hoi cao (gdiff=+0.33m)
 lo4,s05f09,p6,Car,f0ffaa676e81d5ed0792108647887ea3387bc705da6273a75f1baaeb03656aa8,P3,OK,,pp_id=62 16.8m om khit xe sedan nau phia truoc tren cam01 sau sua scale 1.1765x dung huong va sat dat (374 pts gdiff=+0.17m)
-lo5,s01f18,p1,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s01f18,p4,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s01f18,p10,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s01f18,p22,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s01f18,p24,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s01f40,p14,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s01f40,p36,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s04f13,p21,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s04f13,p24,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s04f13,p26,Pedestrian,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s04f58,p20,Cyclist,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s04f58,p21,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo5,s05f19,p20,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,,,,
-lo6,s01f43,p2,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s01f43,p22,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s01f43,p27,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s01f43,p32,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s01f56,p5,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s01f56,p12,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s01f56,p15,Cyclist,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s01f56,p33,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s03f57,p6,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s03f57,p25,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
-lo6,s05f41,p25,Car,67ec6f74e9f89486e64f2f0f16c89329b4f74e38d300aa2383408358f86bf59d,,,,
+lo5,s01f18,p1,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,E2,nhe,"pp_id=316; lệch đáy 0,408 m dưới ground cục bộ; xe vẫn hiện rõ trong camera, lỗi cao độ nhẹ."
+lo5,s01f18,p4,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,OK,,"pp_id=578; box Car 4,42×1,78×1,44 m, điểm LiDAR/camera khớp xe."
+lo5,s01f18,p10,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,E2,nhe,"pp_id=1; đáy lệch 0,301 m, xe nhỏ nhưng nhìn thấy; lỗi sát ngưỡng E2."
+lo5,s01f18,p22,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,E2,chinh,"pp_id=209; đáy lệch 0,794 m so với ground cục bộ; class Car/kích thước hợp lý."
+lo5,s01f18,p24,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,OK,,"pp_id=77; Car 4,32×1,70×1,43 m, pointcloud và camera khớp."
+lo5,s01f40,p14,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,OK,,"pp_id=215; Car hiện rõ ở camera, pointcloud trong box; kích thước 3,81×1,64×1,46 m."
+lo5,s01f40,p36,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,OK,,"pp_id=413; Car 4,46×1,85×1,48 m, cuboid phủ thân xe."
+lo5,s04f13,p21,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,OK,,pp_id=563; Car hiện trong cảnh camera; chỉ 3 điểm LiDAR trong box nên không gắn E6 chỉ từ cờ ít điểm.
+lo5,s04f13,p24,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,OK,,"pp_id=152; Car 4,05×1,75×1,54 m, phù hợp xe trong camera."
+lo5,s04f13,p26,Pedestrian,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,OK,,"pp_id=704; Pedestrian 0,91×0,68×1,62 m, kích thước và người trong camera khớp."
+lo5,s04f58,p20,Cyclist,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,OK,,"pp_id=268; Cyclist 1,79×0,51×1,65 m, có 34 điểm trong box; không thấy bằng chứng box ma."
+lo5,s04f58,p21,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,OK,,"pp_id=18; Car 4,01×1,82×1,58 m, score 0,90 và camera khớp."
+lo5,s05f19,p20,Car,523469eb90c23ed746cd07da70bf6d6152027ceb48c40435a276b66fb885ccaa,P1,OK,,"pp_id=19; Car 4,11×1,85×1,78 m, camera/pointcloud khớp."
+lo6,s01f43,p2,Car,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,E2,nhe,"pp_id=321; sau dz đáy còn thấp hơn ground cục bộ 0,421 m; Car có điểm/camera xác nhận."
+lo6,s01f43,p22,Cyclist,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,E1,chinh,"pp_id=12; yaw lệch 176,5° so với Car gần nhất trong 8 m; Cyclist có mặt, kích thước hợp lý."
+lo6,s01f43,p27,Cyclist,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,OK,,"pp_id=588; Cyclist có 138 điểm, yaw cùng hướng Car gần nhất (7,1°), class/kích thước khớp."
+lo6,s01f43,p32,Cyclist,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,E1,chinh,"pp_id=695; yaw lệch 174,9° so với Car gần nhất; còn E2 cục bộ 0,440 m dưới ground."
+lo6,s01f56,p5,Car,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,OK,,"pp_id=580; Car hiện trong camera, cuboid/kích thước hợp lý."
+lo6,s01f56,p12,Cyclist,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,E2,nhe,"pp_id=461; sau dz đáy thấp hơn ground cục bộ 0,385 m; Cyclist có 37 điểm, không có bằng chứng ma."
+lo6,s01f56,p15,Cyclist,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,E1,chinh,"pp_id=341; yaw lệch 132,1° so với Car gần nhất, vượt ngưỡng E1 90°; đồng thời E2 cục bộ 0,404 m."
+lo6,s01f56,p33,Car,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,OK,,"pp_id=433; Car 3,91×1,66×1,34 m, có 45 điểm và hiện trong camera."
+lo6,s03f57,p6,Car,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,OK,,"pp_id=768; Car 4,04×1,77×1,62 m, box bao đối tượng trong pointcloud/camera."
+lo6,s03f57,p25,Car,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,E2,nhe,"pp_id=91; sau dz đáy thấp hơn ground cục bộ 0,473 m; Car có 37 điểm và hiện trong camera."
+lo6,s05f41,p25,Car,61df050cc534326ed9f306f425fe8bf83f986b17bbd4037bbf80d06da8a89726,P1,OK,,"pp_id=27; Car 4,27×1,84×1,55 m, pointcloud và camera khớp."

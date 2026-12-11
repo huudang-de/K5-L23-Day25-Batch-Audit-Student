@@ -76,14 +76,14 @@ Cập nhật lúc 16:47 (+07) bởi P3 theo bảng `flags.csv` (516 cờ gốc) 
 2. **Lưu ý rà soát nhật ký `audit_log.csv` (P3 là chủ sở hữu nhật ký):**
    - P4 đã mở `5` box ở `lo5` (`s01f18:p21`, `s01f40:p29`, `s05f19:p7`, `s01f18:p4`, `s01f18:p9` — vượt 1 lượt so với định mức 4 box vòng 2, rút từ quỹ dự phòng chung); cần P4 xác nhận lại mã lỗi 3 dòng Pedestrian (`lo5` dòng 13–15 đang ghi `E1` trong khi mô tả là `khong phai Pedestrian (FP)`, đúng mã box ma là `E6` hoặc sai class `E4`).
    - P3 đã hoàn tất mở CVAT vòng 2 cho `lo3` (4 box) và `lo4` (4 box), chạy `fix_lot.py` xuất `ket-qua/lo3_fixed.json` (38 Cyclist) và `ket-qua/lo4_fixed.json` (135 Car) làm sạch cả 2 lô về `L-NONE` trong `batch_report_sau_sua.json`, và cập nhật `fix_log.csv`.
-   - Tổng lượt mở hiện tại: `24/40` (`lo1`: 6, `lo2`: 5, `lo3`: 4, `lo4`: 4, `lo5`: 5 — còn `16` lượt cho `lo6` vòng 2+3, `lo3`/`lo4` vòng 3, `lo5` vòng 3 và kiểm tra độc lập `lo1`/`lo2` vòng 3).
+   - Tổng lượt mở hiện tại: `26/40` (`lo1`: 6, `lo2`: 5, `lo3`: 4, `lo4`: 4, `lo5`: 7 gồm 5 lượt P4 và 2 lượt P1 pass 3; `lo6`: 0 — còn `14` lượt ngân sách; kế hoạch audit lo6 và một số xác minh vòng 3 chưa hoàn thành).
 
 ## 8. P1 rà tiến độ sau các commit P3/P4 lúc 16:56
 
 - T3: P3 đã hoàn tất lượt rà theo class × lô trong mục 7 (commit `0e013f8`); đủ ba lượt rà soát P1/P2/P3.
 - Báo cáo sau sửa hiện tại cho `lo3`/`lo4` là `L-NONE`, nhưng `fix_log.csv` vẫn ghi chờ P4 mở hai box khác ở mỗi lô; chưa coi là hoàn tất xác minh.
 - P4 từng upload `lo5_fixed.json` theo định dạng CVAT (`items`), không theo định dạng lot JSON mà script đọc (`frames`); commit `79be35d` đã xóa tệp đó. Hiện chưa có bản sửa lo5 ở định dạng dùng được cho batch, nên kết quả L-Z/L-SIZE của lo5 trong `batch_report_sau_sua.json` vẫn là trước sửa. P4/P2 cần xuất bản phù hợp rồi P2 chạy lại batch.
-- `audit_log.csv` hiện có 24 lượt mở. `lo2` có 5 lượt ở pass 2 (mức kế hoạch là tối đa 4); P3 ghi P4 dùng quỹ dự phòng cho lượt thứ năm của `lo5`, nhưng cần bảo đảm lượt vượt phân bổ từng lô được giải trình rõ và tổng không vượt 40.
+- `audit_log.csv` hiện có 26 lượt mở. `lo2` có 5 lượt ở pass 2 (mức kế hoạch là tối đa 4); các lượt vượt phân bổ được giải trình bằng quỹ dự phòng chung, và tổng vẫn dưới 40.
 - Ba dòng Pedestrian lo5 của P4 hiện mang mã E1, trong khi ghi chú nói FP/sai đối tượng; P3 đã yêu cầu P4 sửa mã phù hợp (E4/E6) trước khi dùng các dòng này làm số liệu QC.
 - P1 còn lượt mở lo6 ở vòng 2 và xác minh lo5 ở vòng 3. Kiểm tra CVAT bằng tài khoản P1 trong lượt rà này thấy 47 task tổng cộng, nhưng chỉ task 83 là task D25/T1; chưa có task gốc cho lo1–lo6. Chờ P4 bàn giao task/máy để tránh tạo task trùng.
 

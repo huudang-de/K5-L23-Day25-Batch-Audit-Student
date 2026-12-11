@@ -103,32 +103,6 @@
   {
     "lot": "lo6",
     "flag": true,
-    "type": "L-Z",
-    "evidence": {
-      "median_base_car": -1.23,
-      "h1_ref_diff_car": 0.51,
-      "n_car": 128,
-      "median_ground_diff_car": 0.518,
-      "n_ground_car": 117,
-      "ref_car": -1.74,
-      "median_base_cyclist": -0.89,
-      "h1_ref_diff_cyclist": 0.67,
-      "n_cyclist": 59,
-      "median_ground_diff_cyclist": 0.555,
-      "n_ground_cyclist": 56,
-      "ref_cyclist": -1.56,
-      "median_base_pedestrian": -0.852,
-      "h1_ref_diff_pedestrian": 0.608,
-      "n_pedestrian": 5,
-      "median_ground_diff_pedestrian": 0.873,
-      "n_ground_pedestrian": 5,
-      "ref_pedestrian": -1.46
-    },
-    "rule": "batch_rule_base"
-  },
-  {
-    "lot": "lo6",
-    "flag": true,
     "type": "L-YAW",
     "evidence": {
       "n_cyclist_near_car": 27,

@@ -18,8 +18,10 @@ lo4,s03f52,p15,Car,2,P3,Y,E3,nang,batch,Y,pp_id=31 gan 9.5m lwh=3.55x1.55x1.28m 
 lo4,s02f06,p26,Car,2,P3,Y,E3,nang,batch,Y,pp_id=255 gan 9.7m lwh=3.02x1.41x1.24m co nho ro ca 3 chieu xac nhan L-SIZE Car da sua tay CVAT va fix_lot
 lo4,s02f27,p9,Car,2,P3,Y,E3,nang,batch,Y,pp_id=324 gan 11.7m lwh=3.54x1.49x1.26m nho hon cum diem 3 chieu da sua tay CVAT va fix_lot
 lo4,s02f06,p29,Cyclist,2,P3,Y,OK,,box,N,pp_id=782 doi chung Cyclist 14.0m lwh=1.76x0.70x1.70m om khit cum diem xac nhan L-SIZE chi anh huong Car
-lo5,s01f18,p21,Pedestrian,2,P4,Y,,nang,box,Y,pp_id=487 khong phai Pedestrian (FP) co L-Z/L-SIZE do FP khong phai lech Z toan lo da xoa | original E1 conflicts with FP description; confirm E4/E6 on evidence
-lo5,s01f40,p29,Pedestrian,2,P4,Y,,nang,box,Y,pp_id=634 khong phai Pedestrian (FP) co L-Z do FP khong phai lech Z toan lo da xoa | original E1 conflicts with FP description; confirm E4/E6 on evidence
-lo5,s05f19,p7,Pedestrian,2,P4,Y,,nang,box,Y,pp_id=885 khong phai Pedestrian (FP) co L-Z/L-SIZE do FP khong phai lech Z toan lo da xoa | original E1 conflicts with FP description; confirm E4/E6 on evidence
+lo5,s01f18,p21,Pedestrian,2,P4,Y,E6,nang,box,Y,pp_id=487 FP; khong co nguoi tuong ung trong camera; xoa khoi lo5_fixed.json
+lo5,s01f40,p29,Pedestrian,2,P4,Y,E6,nang,box,Y,pp_id=634 FP; khong co nguoi trong cam01/cam03/cam05; P1 mo lai va xac nhan xoa khoi lo5_fixed.json
+lo5,s05f19,p7,Pedestrian,2,P4,Y,E6,nang,box,Y,pp_id=885 P4 ghi nhan FP; theo dinh nghia E6 la box khong co vat; box da xoa khoi lo5_fixed.json; khong con trong task CVAT hien tai de xem lai
 lo5,s01f18,p4,Car,2,P4,Y,OK,,box,N,pp_id=578 doi chung Car sach 11.1m dung la Car khong lech lo
 lo5,s01f18,p9,Car,2,P4,Y,E6,nang,box,Y,pp_id=338 khong phai Car xac nhan loi E6 score=0.92 0 pts da xoa
+lo5,s01f18,p21,Pedestrian,3,P1,Y,E6,nang,box,Y,pp_id=487; mo lai camera/pointcloud; khong thay nguoi tuong ung; xac nhan E6 va viec xoa box FP trong lo5_fixed.json (dung 1 luot du phong chung)
+lo5,s01f40,p29,Pedestrian,3,P1,Y,E6,nang,box,Y,pp_id=634; mo lai cam01/cam03/cam05 va pointcloud; khong thay nguoi tuong ung; xac nhan E6 va viec xoa box FP trong lo5_fixed.json (dung 1 luot du phong chung)

@@ -1,0 +1,54 @@
+{
+  "group": "DTH",
+  "verdict_revised": null,
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-Z",
+      "verdict": "Rework",
+      "root_cause": "quy trình",
+      "final_file": "lo1_fixed.json",
+      "evidence": "Sau sửa XY còn L-Z Cyclist ground_diff 0.314 m và L-YAW 9/35=25.7%; QC E6 nặng 5/10. Giữ Rework chờ sửa/đối chiếu các tín hiệu còn lại."
+    },
+    "lo2": {
+      "flag": true,
+      "type": "L-SIZE",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "final_file": "",
+      "evidence": "L-SIZE Cyclist E3 8/30=26.7%; QC E6 nặng 4/8, E3 3/8. Không thấy phép biến đổi nhất quán để sửa cả lô."
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "final_file": "lo3_fixed.json",
+      "evidence": "Sửa yaw đưa batch về L-NONE, nhưng mẫu QC trên file đã sửa có E6 nặng 6/10, vượt ngưỡng lặp 30%."
+    },
+    "lo4": {
+      "flag": false,
+      "type": "L-NONE",
+      "verdict": "Rework",
+      "root_cause": "model",
+      "final_file": "lo4_fixed.json",
+      "evidence": "Sửa kích thước đưa batch về L-NONE và E3 48→1; QC còn E6 nặng 4/8, vượt ngưỡng lặp 30%."
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "verdict": "Release",
+      "root_cause": "model",
+      "final_file": "lo5_fixed.json",
+      "evidence": "Batch L-NONE sau bỏ 4 box FP/E6; QC còn 1 E2 chính/13 và không có lỗi nặng."
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-YAW",
+      "verdict": "Rework",
+      "root_cause": "quy trình",
+      "final_file": "lo6_fixed.json",
+      "evidence": "dz=-0.58 m gỡ L-Z nhưng L-YAW còn 10/27=37%; QC thấy E1 ở 3/5 Cyclist trên nhiều frame. Rework theo kết hợp batch và kiểm tra mẫu, dù gợi ý QC toàn mẫu 3/11 là Release."
+    }
+  }
+}
