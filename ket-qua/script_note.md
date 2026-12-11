@@ -86,3 +86,17 @@ Cập nhật lúc 16:47 (+07) bởi P3 theo bảng `flags.csv` (516 cờ gốc) 
 - `audit_log.csv` hiện có 24 lượt mở. `lo2` có 5 lượt ở pass 2 (mức kế hoạch là tối đa 4); P3 ghi P4 dùng quỹ dự phòng cho lượt thứ năm của `lo5`, nhưng cần bảo đảm lượt vượt phân bổ từng lô được giải trình rõ và tổng không vượt 40.
 - Ba dòng Pedestrian lo5 của P4 hiện mang mã E1, trong khi ghi chú nói FP/sai đối tượng; P3 đã yêu cầu P4 sửa mã phù hợp (E4/E6) trước khi dùng các dòng này làm số liệu QC.
 - P1 còn lượt mở lo6 ở vòng 2 và xác minh lo5 ở vòng 3. Kiểm tra CVAT bằng tài khoản P1 trong lượt rà này thấy 47 task tổng cộng, nhưng chỉ task 83 là task D25/T1; chưa có task gốc cho lo1–lo6. Chờ P4 bàn giao task/máy để tránh tạo task trùng.
+
+## 9. P1 rà bản đầu T5 của P3 (`8777721`)
+
+- **Tổng box trong tóm tắt sai:** đếm trực tiếp các `prelabel.json` cho 1.092 box toàn bộ và 1.060 box trong bán kính `≤ 50 m`. Tổng các mẫu số trong bảng class × khoảng cách cũng là 1.060. Báo cáo ghi `1.132` ở phần tóm tắt; P3 cần sửa về 1.060 hoặc nêu rõ một phạm vi khác và cách tính.
+- **TK-2 đảo hai tỷ lệ sau sửa:** trước sửa `7/17` lệch `> 135°` (`41,2%`); sau sửa `3/17` còn lệch (`17,6%`) và `7/17` cùng hướng `< 45°` (`41,2%`). Câu “chỉ `3/17` cùng hướng `<45°`” cần đổi thành `7/17`.
+- **Lo5 audit code:** ba dòng Pedestrian FP trong `audit_log.csv` mang `E1` (lỗi hướng), không khớp mô tả. P4 cần dựa vào ảnh CVAT xác nhận mỗi box là sai class `E4` hay box ma `E6`, sửa log và các phần báo cáo/ticket dùng mã lỗi đó.
+- P1 đã đối chiếu headline tổng box và TK-2 với dữ liệu báo cáo; chưa xác nhận đầy đủ từng ô class × khoảng cách. T5 vẫn mở cho tới khi P3 sửa hai điểm số liệu, P4 chốt mã lo5 và P1 rà lại bản cập nhật.
+
+## 10. P1 kiểm tra commit mới P2/P4 lúc 17:14
+
+- P2 xuất `ket-qua/lo5_fixed.json` theo lot JSON và cập nhật `batch_report_sau_sua.json` ở commit `6eb3b14`; báo cáo sau sửa ghi `lo5 = L-NONE`, `Pedestrian n=7`. `fix_log.csv` ghi đã xóa 4 box FP (3 Pedestrian + 1 Car), từ 182 xuống 178 box, trạng thái vẫn là “cho xac minh”.
+- Commit `1823b95` của P4 xóa cả 5 dòng lo5 khỏi `audit_log.csv` (3 Pedestrian FP, 1 Car E6, 1 Car đối chứng OK). Nhật ký hiện còn 19 lượt mở, nên các kết luận kiểm chứng CVAT của P4 không còn dấu vết trong audit log; báo cáo T5 và `fix_log.csv` vẫn đang viện dẫn bằng chứng đó. Cần P4/P3 phục hồi các dòng nhật ký chính xác từ bằng chứng CVAT hoặc cập nhật tài liệu để không viện dẫn nhật ký đã bị xóa; không tự suy mã lỗi để ghi lại.
+- P1 chưa thể tự xác minh lo5 vòng 3 hay mở lo6 vòng 2: danh sách task CVAT đã kiểm tra trước đó chỉ có task D25/T1 số 83, chưa có task gốc sáu lô hoặc hướng dẫn máy đang giữ dữ liệu. Chờ P4 bàn giao task/máy, không tạo task trùng.
+- Các nhận xét T5 ở mục 9 vẫn còn hiệu lực: tóm tắt báo 1.132 box trong khi dữ liệu có 1.092 box tổng/1.060 trong 50 m; TK-2 ghi nhầm 3/17 là cùng hướng trong khi số đúng là 7/17. P1 chờ P3 sửa rồi rà lại; đây là phần tiếp theo P1 có thể làm ngay khi có bản cập nhật.
