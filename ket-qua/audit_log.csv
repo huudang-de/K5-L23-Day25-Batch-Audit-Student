@@ -15,3 +15,11 @@ lo5,s01f40,p29,Pedestrian,2,P4,Y,E1,nang,box,Y,pp_id=634 khong phai Pedestrian (
 lo5,s05f19,p7,Pedestrian,2,P4,Y,E1,nang,box,Y,pp_id=885 khong phai Pedestrian (FP) co L-Z/L-SIZE do FP khong phai lech Z toan lo da xoa
 lo5,s01f18,p4,Car,2,P4,Y,OK,,box,N,pp_id=578 doi chung Car sach 11.1m dung la Car khong lech lo
 lo5,s01f18,p9,Car,2,P4,Y,E6,nang,box,Y,pp_id=338 khong phai Car xac nhan loi E6 score=0.92 0 pts da xoa
+lo3,s03f45,p3,Cyclist,2,P3,Y,E1,nang,batch,Y,pp_id=957 lech yaw 175.7 do so voi Car p39/pp_id=179 nguoc huong 180 do tren camera da sua tay CVAT va ap fix_lot dyaw +pi cho ca 38 Cyclist
+lo3,s03f14,p25,Cyclist,2,P3,Y,E1,nang,batch,Y,pp_id=787 lech yaw 177.3 do so voi Car p4/pp_id=355 nguoc huong 180 do tren camera da sua tay CVAT va ap fix_lot dyaw +pi
+lo3,s01f33,p23,Cyclist,2,P3,Y,E1,nang,batch,Y,pp_id=802 lech yaw 153.6 do so voi Car p7/pp_id=4 nguoc huong 180 do tren camera da sua tay CVAT va ap fix_lot dyaw +pi
+lo3,s03f45,p2,Cyclist,2,P3,Y,E1,nang,batch,Y,pp_id=277 gan 8.3m 510 pts nguoc huong 180 do tren camera xac nhan loi L-YAW hang loat da sua tay CVAT va fix_lot
+lo4,s03f52,p15,Car,2,P3,Y,E3,nang,batch,Y,pp_id=31 gan 9.5m lwh=3.55x1.55x1.28m nho hon cum diem than xe ~15% ca 3 chieu day sat mat dat da sua tay CVAT va fix_lot scale 1.1765 keep_base
+lo4,s02f06,p26,Car,2,P3,Y,E3,nang,batch,Y,pp_id=255 gan 9.7m lwh=3.02x1.41x1.24m co nho ro ca 3 chieu xac nhan L-SIZE Car da sua tay CVAT va fix_lot
+lo4,s02f27,p9,Car,2,P3,Y,E3,nang,batch,Y,pp_id=324 gan 11.7m lwh=3.54x1.49x1.26m nho hon cum diem 3 chieu da sua tay CVAT va fix_lot
+lo4,s02f06,p29,Cyclist,2,P3,Y,OK,,box,N,pp_id=782 doi chung Cyclist 14.0m lwh=1.76x0.70x1.70m om khit cum diem xac nhan L-SIZE chi anh huong Car

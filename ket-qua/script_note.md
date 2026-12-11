@@ -58,3 +58,22 @@ Rà báo cáo gốc và sau sửa của commit `7a613ae` lúc 16:42 (+07), theo 
 - **Ngân sách lo2:** kế hoạch cho tối đa 4 lượt mở ở vòng 2, nhưng `audit_log.csv` hiện có 5 box lo2 ở `pass=2` (đã vượt phần phân bổ vòng 2 một lượt). Tổng mở hiện là 11/40; lo2 còn thiếu hai lượt xác minh vòng 3 theo kế hoạch. Cần ghi/giải trình phần vượt phân bổ trước khi dùng thêm lượt.
 - **Bàn giao xác minh lo1:** `audit_log.csv` ghi hai box `pass=3` do P2 mở; bảng luân chuyển giao vòng 3 lo1/lo2 cho P3. Coi hai box của P2 là bằng chứng bổ sung; P3 vẫn cần làm lượt độc lập theo đúng vòng được giao, đặc biệt kiểm tra lại Cyclist có cờ L-Z.
 - **Khả năng tiếp tục của P1:** dữ liệu `data/lo6` có sẵn, nhưng danh sách task CVAT hiện chỉ có task 83 T1; chưa có task gốc cho lo1–lo6. Vì quy tắc nhóm yêu cầu một task gốc cho mỗi lô và một máy chung, P1 chưa tạo task trùng để mở lo6; chờ P4 xác nhận task/máy.
+
+## 7. Rà soát T3 theo bảng `class × lô` và bàn giao T4 của P3
+
+Cập nhật lúc 16:47 (+07) bởi P3 theo bảng `flags.csv` (516 cờ gốc) và `batch_report.json`:
+
+1. **Tóm tắt phân bố cờ `class × lô` và ví dụ cảnh báo thật / nghi nhầm / bỏ sót:**
+   - **Cảnh báo rõ (lỗi cả lô xác nhận ở T4):**
+     - `lo4 / Car`: `48/135` box dính `E3` (`35,6%`), `100%` ngoài Bảng 4.3 (ví dụ `lo4 / s02f06 / p26 / pp_id=255`, `E3`, `3,02 × 1,41 × 1,24 m`; `lo4 / s03f52 / p15 / pp_id=31`, `3,55 × 1,55 × 1,28 m`), trong khi `lo4 / Cyclist` có `0/30` cờ `E3` (ví dụ `lo4 / s02f06 / p29 / pp_id=782`, sạch).
+     - `lo3 / Cyclist`: `7/17` (`41,2%`) lệch `> 135°` so với Car gần nhất trong `8 m` (ví dụ `lo3 / s03f45 / p3 / pp_id=957` lệch `175,7°` và `lo3 / s03f14 / p25 / pp_id=787` lệch `177,3°`); đây là lô duy nhất trong 6 lô mà phép `+π` làm giảm mạnh tỷ lệ quay ngược (`41,2% → 17,6%`).
+     - `lo6 / cả 3 class`: `91` cờ `E2` ở Car, `40` ở Cyclist, `4` ở Pedestrian (`median_ground_diff` `+0,518` đến `+0,873 m`).
+   - **Cảnh báo nghi nhầm do mẫu nhỏ / FP lẻ (không phải lỗi cả lô):**
+     - `lo5 / Pedestrian` (`n=10`): bị cờ `L-Z` (`+0,494 m`) và `L-SIZE` (`3/10` cờ `E3`), ví dụ `lo5 / s01f18 / p21 / pp_id=487` (`E2, E3`), `lo5 / s01f40 / p29 / pp_id=634` (`E2`), `lo5 / s05f19 / p7 / pp_id=885` (`E2, E3`). Kết quả mở CVAT vòng 2 của P4 xác nhận cả 3 box này đều là **FP (box ma / sai đối tượng)** chứ không phải lệch độ cao toàn lô; Car và Cyclist của `lo5` không bị lệch cả lô.
+     - `lo1 / Cyclist` sau sửa XY xuất hiện cờ `L-Z` (`median_ground_diff = 0,314 m`, vừa vượt `0,30 m`): cần P3 kiểm chứng độc lập trên Cyclist ở vòng 3.
+   - **Điểm script không tự phân biệt được (`E6` ít điểm vs box ma):**
+     - Ví dụ `lo5 / s01f18 / p9 / pp_id=338` (`Car`, `score=0,92`, `0` điểm LiDAR, cờ `E2+E6`): script chỉ báo `< 5` điểm; P4 mở CVAT xác nhận là box ma `E6` thật và đã xóa.
+2. **Lưu ý rà soát nhật ký `audit_log.csv` (P3 là chủ sở hữu nhật ký):**
+   - P4 đã mở `5` box ở `lo5` (`s01f18:p21`, `s01f40:p29`, `s05f19:p7`, `s01f18:p4`, `s01f18:p9` — vượt 1 lượt so với định mức 4 box vòng 2, rút từ quỹ dự phòng chung); cần P4 xác nhận lại mã lỗi 3 dòng Pedestrian (`lo5` dòng 13–15 đang ghi `E1` trong khi mô tả là `khong phai Pedestrian (FP)`, đúng mã box ma là `E6` hoặc sai class `E4`).
+   - P3 đã hoàn tất mở CVAT vòng 2 cho `lo3` (4 box) và `lo4` (4 box), chạy `fix_lot.py` xuất `ket-qua/lo3_fixed.json` (38 Cyclist) và `ket-qua/lo4_fixed.json` (135 Car) làm sạch cả 2 lô về `L-NONE` trong `batch_report_sau_sua.json`, và cập nhật `fix_log.csv`.
+   - Tổng lượt mở hiện tại: `24/40` (`lo1`: 6, `lo2`: 5, `lo3`: 4, `lo4`: 4, `lo5`: 5 — còn `16` lượt cho `lo6` vòng 2+3, `lo3`/`lo4` vòng 3, `lo5` vòng 3 và kiểm tra độc lập `lo1`/`lo2` vòng 3).
