@@ -13,7 +13,7 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 | --- | --- | --- | --- |
 | 2A202603300 | Nguyễn Hữu Đăng | P1 | Điều phối, kế hoạch, T1, tổng hợp quyết định |
 |  | hungnv0903 | P2 | Script batch và phép sửa |
-|  | hungvu208 | P3 | Nhật ký audit/fix, báo cáo lỗi model, phiếu lỗi |
+| 2A202603306 | Vũ Hữu Hưng | P3 | Nhật ký audit/fix, báo cáo lỗi model, phiếu lỗi |
 |  | Tuan-Bach | P4 | QC, quyết định 6 lô, slide và hồ sơ nộp |
 
 ## Chia vòng
