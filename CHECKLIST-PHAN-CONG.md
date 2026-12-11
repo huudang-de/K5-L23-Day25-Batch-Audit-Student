@@ -58,7 +58,8 @@ Vai trò chính theo dõi tiến độ và gom đầu ra; cả nhóm cùng xem b
 | 2026-12-11 | P1 rà báo cáo lỗi model và 5 tickets của P3 trên commit `8777721`. | Đối chiếu dữ liệu gốc: có 1.092 box toàn bộ và 1.060 box trong bán kính 50 m; bảng class × khoảng cách cộng thành 1.060, không phải 1.132 như phần tóm tắt. TK-2 nhầm 3/17 reversed với 7/17 aligned. Đã ghi phản hồi và yêu cầu P3 sửa; P4 cần sửa mã E1 không khớp mô tả FP ở 3 dòng lo5. |
 | 2026-12-11 | P1 kiểm tra commit P2 `6eb3b14` và P4 `1823b95`. | Ghi nhận `lo5_fixed.json` đã xuất đúng định dạng, batch sau sửa báo `L-NONE`, nhưng `fix_log.csv` còn “cho xác minh”. Audit log giảm từ 24 xuống 19 lượt vì P4 xóa 5 dòng lo5; bằng chứng CVAT bị thiếu khỏi nhật ký, đã ghi yêu cầu P3/P4 khôi phục chính xác hoặc chỉnh các tài liệu đang viện dẫn. T5 còn chờ P3 sửa hai số liệu; P1 T4 vòng 2/3 vẫn chờ task/máy CVAT gốc. |
 
-| 2026-12-11 | P1 tiếp tục hoàn thiện checkpoint. | Sửa hai sai số T5 trong báo cáo/TK-2; khắc phục parser MSSV có chữ trong `labkit/git_gate.py`; tạo task CVAT lo1–lo6 IDs 84–89 và đẩy nhãn pre-label; rút worklist QC 60 box và lưu `local/qc_worklist.csv`. Chưa chấm QC hoặc xác minh lo6/lo5 trực quan; không push theo yêu cầu hiện tại. |
+| 2026-12-11 | P1 tiếp tục hoàn thiện checkpoint. | Sửa hai sai số T5 trong báo cáo/TK-2; khắc phục parser MSSV có chữ trong `labkit/git_gate.py`; tạo task CVAT lo1–lo6 IDs 84–89 và đẩy nhãn pre-label; rút worklist QC 60 box và lưu `local/qc_worklist.csv`. Visual QC for lo5/lo6 is still pending; P1 files were pushed in commit `4637fa9`. |
+| 2026-12-11 | P1 push recorded. | Commit `4637fa9` pushed to `origin/main` as huudang-de; includes checklist, TEAM, reports, script note, parser fix and P1 individual report. |
 
 ## Phần việc P1 đang chờ đầu vào
 
