@@ -53,6 +53,18 @@ Vai trò chính theo dõi tiến độ và gom đầu ra; cả nhóm cùng xem b
 | 2026-12-11 | T1 trên frame s01f11 với cấu hình PointPillars Day 14; tạo task CVAT D25-DTH-T1-s01f11 (ID 83) và xử lý 10 box đầu theo CSV tham chiếu. | Giữ 8, sửa 1, xóa 1, thêm Bus 1. Cost pre-label → bản sửa 1,8; pre-label → tham chiếu 3,2; bản sửa → tham chiếu 1,4. Thời gian lao động không được đo. |
 | 2026-12-11 | Chạy checks.py Day 24 trên pre-label. | 5 cờ: E1 tại p4, p5, p8, p11; E3 tại p6. CSV tham chiếu có Bus mà pre-label bỏ sót. |
 
+## Phần việc P1 đang chờ đầu vào
+
+| Việc P1 | Đang chờ |
+| --- | --- |
+| Chia task CVAT và máy giữ từng lô cùng P4 | P4 xác nhận máy và cách chia máy của nhóm. |
+| Rà soát script batch ở T3 | P2 hoàn tất script và báo cáo batch. |
+| Thực hiện các lượt T4 cho lo1, lo2, lo6, lo5 | Kết quả script T3 và các lượt bàn giao trong nhóm. |
+| Rà soát báo cáo lỗi model ở T5 | P3 hoàn tất báo cáo và phiếu lỗi. |
+| Duyệt quyết định T6 | P4 hoàn tất QC, cùng số liệu sửa sau T4. |
+| Điều phối T7 và rà soát T8 | Coach công bố đáp án; P3/P4 hoàn thiện báo cáo và slide. |
+| Hoàn tất báo cáo cá nhân/exit ticket | Bằng chứng T4 và thông tin công bố ở T7 để trả lời bằng số liệu thực tế. |
+
 ## Trước mỗi lần push
 
 - [ ] TEAM.md có thành viên, MSSV, mã vai và phân công.
