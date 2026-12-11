@@ -9,7 +9,7 @@ Phân công theo các chặng của [lab Day 25](ngay-25/lab-25.md). Dùng mã P
 | P1 | Nguyễn Hữu Đăng | 2A202603300 | Điều phối, kế hoạch, T1, tổng hợp quyết định |
 | P2 | hungnv0903 | Bổ sung | Script batch và phép sửa |
 | P3 | Vũ Hữu Hưng | 2A202603306 | Nhật ký audit/fix, báo cáo lỗi model, phiếu lỗi |
-| P4 | Tuan-Bach | Bổ sung | QC, quyết định 6 lô, slide và hồ sơ nộp |
+| P4 | Bạch Đăng Ngọc Tuấn | 2A202603314 | QC, quyết định 6 lô, slide và hồ sơ nộp |
 
 Vai trò chính theo dõi tiến độ và gom đầu ra; cả nhóm cùng xem bằng chứng, audit và duyệt quyết định. Điền MSSV còn thiếu và cập nhật [TEAM.md](TEAM.md).
 
