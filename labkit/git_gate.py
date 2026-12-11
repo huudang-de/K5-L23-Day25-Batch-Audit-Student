@@ -7,7 +7,7 @@ import subprocess
 LOCK_TAG = "lock-d25"
 FINAL_TAG = "submit-d25"
 FINAL_ADDITIONS = re.compile(
-    r"ket-qua/(?:present\.pdf|verdict_revised\.json)|report/team/(?:group_report|[0-9]+_[^\s/]+)\.md"
+    r"ket-qua/(?:present\.pdf|verdict_revised\.json)|report/team/(?:group_report|[A-Za-z0-9]+_[^\s/]+)\.md"
 )
 
 
@@ -69,7 +69,8 @@ def check_member_reports(repo, tracked):
     from collections import Counter
 
     members = team_members(repo)
-    reports = Counter(match[1] for name in tracked if (match := MEMBER_REPORT.fullmatch(name))
+    reports = Counter(match[1] for name in tracked if name != "report/team/group_report.md"
+                      and (match := MEMBER_REPORT.fullmatch(name))
                       and (repo / name).is_file() and (repo / name).stat().st_size > 0)
     missing = sorted(members - reports.keys())
     if missing:
